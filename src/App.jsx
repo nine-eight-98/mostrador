@@ -22,6 +22,7 @@ function App() {
   const [nombre, setNombre] = useState("");
   const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
+  const [error, setError] = useState("")
 
   // --- Guardar productos en localStorage cada vez que cambian ---
   useEffect(() => {
@@ -30,8 +31,14 @@ function App() {
 
   // --- Productos ---
   function cargarProducto() {
-    if (nombre.trim() === "" || precio === "" || stock === "") return;
-    if (Number(precio) <= 0 || Number(stock) < 0) return;
+    if (nombre.trim() === "" || precio === "" || stock === "") {
+      setError("Completá todos los campos");
+      return;
+    }
+    if (Number(precio) <= 0 || Number(stock) < 0) {
+      setError("El precio debe ser mayor a 0 y el stock no puede ser negativo");
+      return;
+    } 
 
     setProductos([
       ...productos,
@@ -46,6 +53,7 @@ function App() {
     setNombre("");
     setPrecio("");
     setStock("");
+    setError("")
   }
 
   function borrarProducto(codigo) {
@@ -126,7 +134,7 @@ function App() {
         <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
       </p>
       <button onClick={cargarProducto}>Cargar producto</button>
-
+      {error !== "" && <p style={{ color: "red" }}>{error}</p>}
       <h2>Productos</h2>
       <ul>
         {productos.map(p => (
