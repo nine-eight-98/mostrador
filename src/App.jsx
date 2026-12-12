@@ -23,6 +23,7 @@ function App() {
   const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
   const [error, setError] = useState("")
+  const [editando, setEditando] = useState(null)
 
   // --- Guardar productos en localStorage cada vez que cambian ---
   useEffect(() => {
@@ -38,22 +39,28 @@ function App() {
     if (Number(precio) <= 0 || Number(stock) < 0) {
       setError("El precio debe ser mayor a 0 y el stock no puede ser negativo");
       return;
-    } 
 
-    setProductos([
-      ...productos,
-      {
-        codigo: String(Date.now()),
-        nombre: nombre.trim(),
-        precio: Number(precio),
-        stock: Number(stock),
-      },
-    ]);
-
+    }
+    if (editando !== null) {
+      setProductos(productos.map(p =>
+        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock) } : p
+      ));
+    } else {
+      setProductos([
+        ...productos,
+        {
+          codigo: String(Date.now()),
+          nombre: nombre.trim(),
+          precio: Number(precio),
+          stock: Number(stock),
+        },
+      ]);
+    }
     setNombre("");
     setPrecio("");
     setStock("");
-    setError("")
+    setError("");
+    setEditando(null);
   }
 
   function borrarProducto(codigo) {
@@ -62,6 +69,17 @@ function App() {
     setProductos(productos.filter(p => p.codigo !== codigo));
     setCarrito(carrito.filter(p => p.codigo !== codigo));
   }
+
+
+  function empezarEdicion(producto) {
+    setEditando(producto.codigo);
+    setNombre(producto.nombre);
+    setPrecio(producto.precio)
+    setStock(producto.stock);
+
+  }
+  // 2. llenar nombre, precio y stock con los datos del producto
+
 
   // --- Carrito ---
   function agregarAlCarrito(producto) {
@@ -141,6 +159,7 @@ function App() {
           <li key={p.codigo}>
             {p.nombre} - ${p.precio} (quedan: {p.stock}){" "}
             <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
+            <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
             <button onClick={() => borrarProducto(p.codigo)}>Borrar</button>
           </li>
         ))}
