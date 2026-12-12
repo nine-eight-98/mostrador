@@ -1,0 +1,165 @@
+import { useState, useEffect } from "react";
+
+const productosIniciales = [
+  { codigo: "001", nombre: "Gaseosa", precio: 1500, stock: 10 },
+  { codigo: "002", nombre: "Galletitas", precio: 900, stock: 10 },
+  { codigo: "003", nombre: "Birome", precio: 500, stock: 10 },
+];
+
+function App() {
+  // --- Estados ---
+  const [productos, setProductos] = useState(() => {
+    const guardados = localStorage.getItem("productos");
+    if (guardados === null) {
+      return productosIniciales;
+    }
+    return JSON.parse(guardados);
+  });
+  const [carrito, setCarrito] = useState([]);
+  const [pagaCon, setPagaCon] = useState("");
+
+  // Formulario para cargar productos nuevos
+  const [nombre, setNombre] = useState("");
+  const [precio, setPrecio] = useState("");
+  const [stock, setStock] = useState("");
+
+  // --- Guardar productos en localStorage cada vez que cambian ---
+  useEffect(() => {
+    localStorage.setItem("productos", JSON.stringify(productos));
+  }, [productos]);
+
+  // --- Productos ---
+  function cargarProducto() {
+    if (nombre.trim() === "" || precio === "" || stock === "") return;
+    if (Number(precio) <= 0 || Number(stock) < 0) return;
+
+    setProductos([
+      ...productos,
+      {
+        codigo: String(Date.now()),
+        nombre: nombre.trim(),
+        precio: Number(precio),
+        stock: Number(stock),
+      },
+    ]);
+
+    setNombre("");
+    setPrecio("");
+    setStock("");
+  }
+
+  function borrarProducto(codigo) {
+    if (!confirm("¿Seguro que querés borrar este producto?")) return;
+
+    setProductos(productos.filter(p => p.codigo !== codigo));
+    setCarrito(carrito.filter(p => p.codigo !== codigo));
+  }
+
+  // --- Carrito ---
+  function agregarAlCarrito(producto) {
+    if (producto.stock === 0) return;
+
+    const yaEsta = carrito.find(p => p.codigo === producto.codigo);
+
+    if (yaEsta) {
+      if (yaEsta.cantidad >= producto.stock) return;
+
+      setCarrito(carrito.map(p =>
+        p.codigo === producto.codigo ? { ...p, cantidad: p.cantidad + 1 } : p
+      ));
+    } else {
+      setCarrito([
+        ...carrito,
+        { codigo: producto.codigo, nombre: producto.nombre, precio: producto.precio, cantidad: 1 },
+      ]);
+    }
+  }
+
+  function quitarDelCarrito(codigo) {
+    setCarrito(carrito.filter(p => p.codigo !== codigo));
+  }
+
+  function restarUno(codigo) {
+    const producto = carrito.find(p => p.codigo === codigo);
+
+    if (producto.cantidad === 1) {
+      quitarDelCarrito(codigo);
+    } else {
+      setCarrito(carrito.map(p =>
+        p.codigo === codigo ? { ...p, cantidad: p.cantidad - 1 } : p
+      ));
+    }
+  }
+
+  // --- Cobro ---
+  const total = carrito.reduce((acum, p) => acum + p.precio * p.cantidad, 0);
+  const vuelto = Number(pagaCon) - total;
+
+  function cobrar() {
+    if (carrito.length === 0 || pagaCon === "" || vuelto < 0) return;
+
+    setProductos(productos.map(p => {
+      const enCarrito = carrito.find(c => c.codigo === p.codigo);
+      return enCarrito ? { ...p, stock: p.stock - enCarrito.cantidad } : p;
+    }));
+
+    setCarrito([]);
+    setPagaCon("");
+  }
+
+  // --- Pantalla ---
+  return (
+    <div>
+      <h1>Punto de venta</h1>
+
+      <h2>Cargar producto</h2>
+      <p>
+        Nombre:{" "}
+        <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} />
+      </p>
+      <p>
+        Precio:{" "}
+        <input type="number" value={precio} onChange={e => setPrecio(e.target.value)} />
+      </p>
+      <p>
+        Stock:{" "}
+        <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
+      </p>
+      <button onClick={cargarProducto}>Cargar producto</button>
+
+      <h2>Productos</h2>
+      <ul>
+        {productos.map(p => (
+          <li key={p.codigo}>
+            {p.nombre} - ${p.precio} (quedan: {p.stock}){" "}
+            <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
+            <button onClick={() => borrarProducto(p.codigo)}>Borrar</button>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Carrito</h2>
+      <ul>
+        {carrito.map(p => (
+          <li key={p.codigo}>
+            {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+            <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
+            <button onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Total: ${total}</h2>
+      <p>
+        Paga con: ${" "}
+        <input type="number" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+      </p>
+      {pagaCon !== "" && (
+        vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
+      )}
+      <button onClick={cobrar}>Cobrar</button>
+    </div>
+  );
+}
+
+export default App;
