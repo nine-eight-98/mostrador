@@ -1,16 +1,32 @@
-# React + Vite
+# 🛒 Punto de venta – Mercadito
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de punto de venta para organizar productos, registrar ventas y calcular el total y el vuelto. Lo hice pensando en los mini comercios de mi zona, que no cuentan con ningún sistema de stock.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Cargar productos con nombre, precio y stock
+- Agregar y quitar productos del carrito
+- Cálculo automático del total y del vuelto
+- Stock actualizado en tiempo real
+- Los productos quedan guardados aunque se cierre la página
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- localStorage (para guardar los productos en el navegador)
 
-## Expanding the ESLint configuration
+## Cómo ejecutarlo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Próximas mejoras
+
+- Mensajes de error al cargar datos incorrectos
+- Editar productos
+- Búsqueda por código (y a futuro, lector de código de barras)
+- Historial de ventas
+- Versión de escritorio instalable
