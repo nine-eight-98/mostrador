@@ -20,10 +20,12 @@ function App() {
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
+  const [codigoBarras, setCodigoBarras] = useState("");
   const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
-  const [error, setError] = useState("")
-  const [editando, setEditando] = useState(null)
+  const [error, setError] = useState("");
+  const [editando, setEditando] = useState(null);
+  
 
   // --- Guardar productos en localStorage cada vez que cambian ---
   useEffect(() => {
@@ -32,35 +34,48 @@ function App() {
 
   // --- Productos ---
   function cargarProducto() {
-    if (nombre.trim() === "" || precio === "" || stock === "") {
+    if (nombre.trim() === "" || precio === "" || stock === "" || codigoBarras.trim() === "") {
       setError("Completá todos los campos");
       return;
     }
-    if (Number(precio) <= 0 || Number(stock) < 0) {
+    if (Number(precio) <= 0 || Number(stock) < 0 ) {
       setError("El precio debe ser mayor a 0 y el stock no puede ser negativo");
       return;
 
     }
+
+    const repetido = productos.find(p => p.codigo === codigoBarras.trim() && p.codigo !== editando);
+
+    if (repetido) {
+      setError("Este codigo ya existe");
+      return;
+    }
+
     if (editando !== null) {
       setProductos(productos.map(p =>
-        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock) } : p
+        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock), codigo: codigoBarras.trim() } : p
       ));
     } else {
       setProductos([
         ...productos,
         {
-          codigo: String(Date.now()),
+          codigo: codigoBarras.trim(),
           nombre: nombre.trim(),
           precio: Number(precio),
           stock: Number(stock),
+
         },
       ]);
     }
+
+
+
     setNombre("");
     setPrecio("");
     setStock("");
     setError("");
     setEditando(null);
+    setCodigoBarras("");
   }
 
   function borrarProducto(codigo) {
@@ -74,11 +89,11 @@ function App() {
   function empezarEdicion(producto) {
     setEditando(producto.codigo);
     setNombre(producto.nombre);
-    setPrecio(producto.precio)
+    setPrecio(producto.precio);
     setStock(producto.stock);
+    setCodigoBarras(producto.codigo)
 
   }
-  // 2. llenar nombre, precio y stock con los datos del producto
 
 
   // --- Carrito ---
@@ -140,6 +155,10 @@ function App() {
 
       <h2>Cargar producto</h2>
       <p>
+        Codigo:{" "}
+        <input type="text" value = {codigoBarras} onChange = {e => setCodigoBarras(e.target.value)} />
+      </p>
+      <p>
         Nombre:{" "}
         <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} />
       </p>
@@ -151,16 +170,22 @@ function App() {
         Stock:{" "}
         <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
       </p>
-      <button onClick={cargarProducto}>Cargar producto</button>
+      <button onClick={cargarProducto}>
+        {editando !== null ? "Guardar cambios" : "Cargar producto"}
+
+      </button>
+
       {error !== "" && <p style={{ color: "red" }}>{error}</p>}
       <h2>Productos</h2>
       <ul>
         {productos.map(p => (
           <li key={p.codigo}>
-            {p.nombre} - ${p.precio} (quedan: {p.stock}){" "}
+           [{p.codigo}]  {p.nombre} - ${p.precio} (quedan: {p.stock}){" "}
             <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
             <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
             <button onClick={() => borrarProducto(p.codigo)}>Borrar</button>
+
+
           </li>
         ))}
       </ul>
@@ -169,7 +194,7 @@ function App() {
       <ul>
         {carrito.map(p => (
           <li key={p.codigo}>
-            {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+           {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
             <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
             <button onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
           </li>
@@ -186,6 +211,7 @@ function App() {
       )}
       <button onClick={cobrar}>Cobrar</button>
     </div>
+
   );
 }
 
