@@ -86,6 +86,9 @@ function App() {
 
     setProductos(productos.filter(p => p.codigo !== codigo));
     setCarrito(carrito.filter(p => p.codigo !== codigo));
+    if (codigo === editando) {
+      cancelarEdicion()
+    }
   }
   function cancelarEdicion(){
     setEditando(null);
@@ -93,6 +96,7 @@ function App() {
     setStock("");
     setPrecio("");
     setNombre("");
+    setError("");
   }
 
 
