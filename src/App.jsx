@@ -56,6 +56,10 @@ function App() {
       setProductos(productos.map(p =>
         p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock), codigo: codigoBarras.trim() } : p
       ));
+      setCarrito(carrito.map(p => p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio)  , codigo: codigoBarras.trim(), cantidad: Math.min(Number(stock), p.cantidad) } : p
+
+      ).filter(p => p.cantidad > 0 ));
+
     } else {
       setProductos([
         ...productos,
