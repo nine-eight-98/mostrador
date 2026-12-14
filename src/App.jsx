@@ -26,7 +26,7 @@ function App() {
   const [stock, setStock] = useState("");
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(null);
-
+  const [errorCaja , setErrorCaja] = useState("")
   
 
   // --- Guardar productos en localStorage cada vez que cambian ---
@@ -140,13 +140,18 @@ function App() {
   const producto = productos.find(p => p.codigo === codigoEscaneado.trim());
 
   if (!producto) {
-    setError("Producto no encontrado");
+    setErrorCaja("Producto no encontrado");
     return;
   }
+  if (producto.stock === 0) {
+    setErrorCaja("Sin Stock");
+    return;
+  }
+    
 
   agregarAlCarrito(producto);
   setCodigoEscaneado("");
-  setError("");
+  setErrorCaja("");
 }
 
   function quitarDelCarrito(codigo) {
@@ -229,14 +234,14 @@ function App() {
       </ul>
       
       <p>
-        Escanear código: {""}
+        Escanear código: {" "}
         <input type="text" value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)} 
         onKeyDown={e => {
         if (e.key === "Enter") agregarPorCodigo();
         }}
         />
-        
       </p>
+      {errorCaja !== "" && <p style={{ color: "red" }}>{errorCaja}</p>}
 
       <h2>Carrito</h2>
       <ul>
