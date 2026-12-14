@@ -43,6 +43,7 @@ function App() {
       return;
 
     }
+    
 
     const repetido = productos.find(p => p.codigo === codigoBarras.trim() && p.codigo !== editando);
 
@@ -78,11 +79,20 @@ function App() {
     setCodigoBarras("");
   }
 
+ 
+
   function borrarProducto(codigo) {
     if (!confirm("¿Seguro que querés borrar este producto?")) return;
 
     setProductos(productos.filter(p => p.codigo !== codigo));
     setCarrito(carrito.filter(p => p.codigo !== codigo));
+  }
+  function cancelarEdicion(){
+    setEditando(null);
+    setCodigoBarras("");
+    setStock("");
+    setPrecio("");
+    setNombre("");
   }
 
 
@@ -156,7 +166,7 @@ function App() {
       <h2>Cargar producto</h2>
       <p>
         Codigo:{" "}
-        <input type="text" value = {codigoBarras} onChange = {e => setCodigoBarras(e.target.value)} />
+        <input type="text" value = {codigoBarras} onChange = {e => setCodigoBarras(e.target.value)} /> 
       </p>
       <p>
         Nombre:{" "}
@@ -172,8 +182,13 @@ function App() {
       </p>
       <button onClick={cargarProducto}>
         {editando !== null ? "Guardar cambios" : "Cargar producto"}
-
-      </button>
+        
+      </button >
+      {editando !== null && (
+        <button onClick={cancelarEdicion}>
+        Cancelar 
+      </button> 
+      )}
 
       {error !== "" && <p style={{ color: "red" }}>{error}</p>}
       <h2>Productos</h2>
