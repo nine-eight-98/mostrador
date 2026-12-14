@@ -17,6 +17,7 @@ function App() {
   });
   const [carrito, setCarrito] = useState([]);
   const [pagaCon, setPagaCon] = useState("");
+  const [codigoEscaneado, setCodigoEscaneado] = useState("");
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
@@ -25,6 +26,7 @@ function App() {
   const [stock, setStock] = useState("");
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(null);
+
   
 
   // --- Guardar productos en localStorage cada vez que cambian ---
@@ -134,6 +136,19 @@ function App() {
     }
   }
 
+  function agregarPorCodigo() {
+  const producto = productos.find(p => p.codigo === codigoEscaneado.trim());
+
+  if (!producto) {
+    setError("Producto no encontrado");
+    return;
+  }
+
+  agregarAlCarrito(producto);
+  setCodigoEscaneado("");
+  setError("");
+}
+
   function quitarDelCarrito(codigo) {
     setCarrito(carrito.filter(p => p.codigo !== codigo));
   }
@@ -212,6 +227,16 @@ function App() {
           </li>
         ))}
       </ul>
+      
+      <p>
+        Escanear código: {""}
+        <input type="text" value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)} 
+        onKeyDown={e => {
+        if (e.key === "Enter") agregarPorCodigo();
+        }}
+        />
+        
+      </p>
 
       <h2>Carrito</h2>
       <ul>
@@ -227,7 +252,9 @@ function App() {
       <h2>Total: ${total}</h2>
       <p>
         Paga con: ${" "}
-        <input type="number" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+        <input type="number" 
+        value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+        
       </p>
       {pagaCon !== "" && (
         vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
