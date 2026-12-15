@@ -124,12 +124,12 @@ function App() {
 
   // --- Carrito ---
   function agregarAlCarrito(producto) {
-    if (producto.stock === 0) return;
+    if ( !producto.esServicio  && producto.stock === 0 ) return;
 
     const yaEsta = carrito.find(p => p.codigo === producto.codigo);
 
     if (yaEsta) {
-      if (yaEsta.cantidad >= producto.stock) return;
+      if ( !producto.esServicio && yaEsta.cantidad >= producto.stock ) return;
 
       setCarrito(carrito.map(p =>
         p.codigo === producto.codigo ? { ...p, cantidad: p.cantidad + 1 } : p
