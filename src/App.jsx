@@ -196,7 +196,7 @@ function App() {
 
     setProductos(productos.map(p => {
       const enCarrito = carrito.find(c => c.codigo === p.codigo);
-      return enCarrito ? { ...p, stock: p.stock - enCarrito.cantidad } : p;
+      return !p.esServicio && enCarrito ?  { ...p , stock: p.stock - enCarrito.cantidad  } : p;
     }));
 
     setCarrito([]);
