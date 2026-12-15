@@ -145,13 +145,13 @@ function App() {
   function agregarPorCodigo() {
     const codigo = codigoEscaneado.trim();  
     setCodigoEscaneado(""); 
-    const producto = productos.find(p => p.codigo === codigo) ;
+    const producto = productos.find(p => p.codigo === codigo);
 
   if (!producto) {
     setErrorCaja("Producto no encontrado");
     return;
   }
-  if (producto.stock === 0) {
+  if ( !producto.esServicio && producto.stock === 0) {
     setErrorCaja("Sin Stock");
     return;
   }
@@ -160,7 +160,7 @@ function App() {
   const enCarrito = carrito.find(p => p.codigo === codigo);
 
   // 2. CONDICIÓN: ¿está en el carrito y ya tiene todo el stock?
-  if (enCarrito && enCarrito.cantidad >= producto.stock) {
+  if (!producto.esServicio  && enCarrito && enCarrito.cantidad >= producto.stock ) {
     setErrorCaja("Ya tiene todo el stock");
     return;
   }
