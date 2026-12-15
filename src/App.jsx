@@ -24,6 +24,7 @@ function App() {
   const [codigoBarras, setCodigoBarras] = useState("");
   const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
+  const [esServicio, setEsServicio] = useState(false)
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(null);
   const [errorCaja , setErrorCaja] = useState("")
@@ -36,7 +37,7 @@ function App() {
 
   // --- Productos ---
   function cargarProducto() {
-    if (nombre.trim() === "" || precio === "" || stock === "" || codigoBarras.trim() === "") {
+    if (nombre.trim() === ""|| precio === "" || !esServicio && stock === "" || codigoBarras.trim() === "") {
       setError("Completá todos los campos");
       return;
     }
@@ -66,10 +67,12 @@ function App() {
       setProductos([
         ...productos,
         {
+
           codigo: codigoBarras.trim(),
           nombre: nombre.trim(),
           precio: Number(precio),
           stock: Number(stock),
+          esServicio: esServicio
 
         },
       ]);
@@ -83,6 +86,7 @@ function App() {
     setError("");
     setEditando(null);
     setCodigoBarras("");
+    setEsServicio(false)
   }
 
  
@@ -103,6 +107,8 @@ function App() {
     setPrecio("");
     setNombre("");
     setError("");
+    setEsServicio(false)
+
   }
 
 
@@ -139,7 +145,7 @@ function App() {
   function agregarPorCodigo() {
     const codigo = codigoEscaneado.trim();  
     setCodigoEscaneado(""); 
-    const producto = productos.find(p => p.codigo === codigo.trim() ) ;
+    const producto = productos.find(p => p.codigo === codigo) ;
 
   if (!producto) {
     setErrorCaja("Producto no encontrado");
@@ -218,7 +224,14 @@ function App() {
       </p>
       <p>
         Stock:{" "}
-        <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
+        <input type="number" value={stock} onChange={e => setStock(e.target.value)} />  
+        <label>
+          <input type="checkbox"
+          checked= {esServicio}
+          onChange={(e) => setEsServicio(e.target.checked)}
+           />
+           Es un servicio (sin stock)
+        </label>
       </p>
       <button onClick={cargarProducto}>
         {editando !== null ? "Guardar cambios" : "Cargar producto"}
@@ -235,7 +248,7 @@ function App() {
       <ul>
         {productos.map(p => (
           <li key={p.codigo}>
-           [{p.codigo}]  {p.nombre} - ${p.precio} (quedan: {p.stock}){" "}
+            [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
             <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
             <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
             <button onClick={() => borrarProducto(p.codigo)}>Borrar</button>
