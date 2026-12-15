@@ -137,7 +137,8 @@ function App() {
   }
 
   function agregarPorCodigo() {
-    const codigo = codigoEscaneado.trim();   
+    const codigo = codigoEscaneado.trim();  
+    setCodigoEscaneado(""); 
     const producto = productos.find(p => p.codigo === codigo.trim() ) ;
 
   if (!producto) {
@@ -149,14 +150,18 @@ function App() {
     return;
   }
 
-  if (carrito >= producto.codigo) {
+    // 1. BÚSQUEDA: encontrar este producto en el carrito
+  const enCarrito = carrito.find(p => p.codigo === codigo);
+
+  // 2. CONDICIÓN: ¿está en el carrito y ya tiene todo el stock?
+  if (enCarrito && enCarrito.cantidad >= producto.stock) {
     setErrorCaja("Ya tiene todo el stock");
     return;
   }
     
 
   agregarAlCarrito(producto);
-  setCodigoEscaneado("");
+ 
   setErrorCaja("");
 }
 
