@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const productosIniciales = [
   { codigo: "001", nombre: "Gaseosa", precio: 1500, stock: 10 },
@@ -27,7 +27,7 @@ function App() {
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(null);
   const [errorCaja , setErrorCaja] = useState("")
-  
+  const campoEscanearRef = useRef(null)
 
   // --- Guardar productos en localStorage cada vez que cambian ---
   useEffect(() => {
@@ -137,7 +137,8 @@ function App() {
   }
 
   function agregarPorCodigo() {
-  const producto = productos.find(p => p.codigo === codigoEscaneado.trim());
+    const codigo = codigoEscaneado.trim();   
+    const producto = productos.find(p => p.codigo === codigo.trim() ) ;
 
   if (!producto) {
     setErrorCaja("Producto no encontrado");
@@ -145,6 +146,11 @@ function App() {
   }
   if (producto.stock === 0) {
     setErrorCaja("Sin Stock");
+    return;
+  }
+
+  if (carrito >= producto.codigo) {
+    setErrorCaja("Ya tiene todo el stock");
     return;
   }
     
@@ -184,6 +190,7 @@ function App() {
 
     setCarrito([]);
     setPagaCon("");
+    campoEscanearRef.current.focus();
   }
 
   // --- Pantalla ---
@@ -235,7 +242,7 @@ function App() {
       
       <p>
         Escanear código: {" "}
-        <input type="text" value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)} 
+        <input type="text" autoFocus ref={campoEscanearRef} value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)} 
         onKeyDown={e => {
         if (e.key === "Enter") agregarPorCodigo();
         }}
