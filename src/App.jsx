@@ -218,7 +218,10 @@ function App() {
     setCarrito([]);
     setPagaCon("");
     setErrorCobro("")
+    setMedioPago("efectivo");
+
     campoEscanearRef.current.focus();
+
   }
 
   // --- Pantalla ---
