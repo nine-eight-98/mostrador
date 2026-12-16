@@ -352,6 +352,15 @@ function App() {
     
       <button onClick={cobrar}>Cobrar</button>
       {errorCobro !== "" && <p style={{color: "red"}}>{errorCobro}</p>}
+
+      <h2>Historial de Ventas</h2>
+      <ul>
+        {[...ventas].reverse().map(v => (
+          <li key={v.fecha}>
+             ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", {hour12: false})} 
+          </li>
+        )) } 
+      </ul>
     </div>
 
   );
