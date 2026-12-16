@@ -17,6 +17,7 @@ function App() {
   });
   const [carrito, setCarrito] = useState([]);
   const [pagaCon, setPagaCon] = useState("");
+  const [medioPago, setMedioPago] = useState("efectivo")
   const [codigoEscaneado, setCodigoEscaneado] = useState("");
 
   // Formulario para cargar productos nuevos
@@ -296,6 +297,24 @@ function App() {
       </ul>
 
       <h2>Total: ${total}</h2>
+      <p>
+        Medio de pago: {" "}
+        <label>
+          <input 
+          type="radio" 
+          checked= {medioPago === "efectivo"} 
+          onChange={() => setMedioPago("efectivo")}/>
+          Efectivo
+        </label>
+        
+        <label>
+          <input 
+          type="radio"
+          checked= {medioPago === "transferencia"}
+          onChange={() => setMedioPago("transferencia")}/>
+          Transferencia
+        </label>
+      </p>
       <p>
         Paga con: ${" "}
         <input type="number" 
