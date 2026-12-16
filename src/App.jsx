@@ -205,6 +205,9 @@ function App() {
   // --- Cobro ---
   const total = carrito.reduce((acum, p) => acum + p.precio * p.cantidad, 0);
   const vuelto = Number(pagaCon) - total;
+  const hoy = new Date().toLocaleDateString("es-AR");
+  const ventasDeHoy = ventas.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy);
+  const totalDelDia = ventas.reduce((acumular, v ) => acumular + v.total, 0)
 
   function cobrar() {
     if ( carrito.length === 0) {
@@ -354,6 +357,7 @@ function App() {
       {errorCobro !== "" && <p style={{color: "red"}}>{errorCobro}</p>}
 
       <h2>Historial de Ventas</h2>
+      <p>Total del día: ${totalDelDia}</p>
       <ul>
         {[...ventas].reverse().map(v => (
           <li key={v.fecha}>
