@@ -207,7 +207,7 @@ function App() {
   const vuelto = Number(pagaCon) - total;
   const hoy = new Date().toLocaleDateString("es-AR");
   const ventasDeHoy = ventas.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy);
-  const totalDelDia = ventas.reduce((acumular, v ) => acumular + v.total, 0)
+  const totalDelDia = ventasDeHoy.reduce((acumular, v ) => acumular + v.total, 0)
 
   function cobrar() {
     if ( carrito.length === 0) {
