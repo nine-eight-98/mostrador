@@ -57,7 +57,7 @@ function App() {
 
     if (editando !== null) {
       setProductos(productos.map(p =>
-        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock), codigo: codigoBarras.trim() } : p
+        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock), codigo: codigoBarras.trim(), esServicio: esServicio } : p
       ));
       setCarrito(carrito.map(p => p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio)  , codigo: codigoBarras.trim(), cantidad: Math.min(Number(stock), p.cantidad) } : p
 
@@ -118,6 +118,7 @@ function App() {
     setPrecio(producto.precio);
     setStock(producto.stock);
     setCodigoBarras(producto.codigo)
+    setEsServicio(producto.esServicio === true);
 
   }
 
