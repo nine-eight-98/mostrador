@@ -28,6 +28,7 @@ function App() {
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(null);
   const [errorCaja , setErrorCaja] = useState("")
+  const [errorCobro, setErrorCobro] = useState("")
   const campoEscanearRef = useRef(null)
 
   // --- Guardar productos en localStorage cada vez que cambian ---
@@ -148,6 +149,7 @@ function App() {
     setCodigoEscaneado(""); 
     const producto = productos.find(p => p.codigo === codigo);
 
+
   if (!producto) {
     setErrorCaja("Producto no encontrado");
     return;
@@ -193,7 +195,19 @@ function App() {
   const vuelto = Number(pagaCon) - total;
 
   function cobrar() {
-    if (carrito.length === 0 || pagaCon === "" || vuelto < 0) return;
+    if (carrito.length === 0) {
+      setErrorCobro("El carrito está vacío");
+      return;
+    }
+    if (pagaCon === "") {
+      setErrorCobro("Ingresa un monto")
+      return;
+    }
+    if (vuelto < 0 ) {
+      setErrorCobro("Plata insuficiente")
+      return;
+    }
+   
 
     setProductos(productos.map(p => {
       const enCarrito = carrito.find(c => c.codigo === p.codigo);
@@ -202,6 +216,7 @@ function App() {
 
     setCarrito([]);
     setPagaCon("");
+    setErrorCobro("")
     campoEscanearRef.current.focus();
   }
 
@@ -291,6 +306,7 @@ function App() {
         vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
       )}
       <button onClick={cobrar}>Cobrar</button>
+      {errorCobro !== "" && <p style={{color: "red"}}>{errorCobro}</p>}
     </div>
 
   );
