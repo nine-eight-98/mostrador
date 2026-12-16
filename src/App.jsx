@@ -196,15 +196,15 @@ function App() {
   const vuelto = Number(pagaCon) - total;
 
   function cobrar() {
-    if (carrito.length === 0) {
+    if ( carrito.length === 0) {
       setErrorCobro("El carrito está vacío");
       return;
     }
-    if (pagaCon === "") {
+    if (medioPago === "efectivo" && pagaCon === "") {
       setErrorCobro("Ingresa un monto")
       return;
     }
-    if (vuelto < 0 ) {
+    if (medioPago === "efectivo" && vuelto < 0 ) {
       setErrorCobro("Plata insuficiente")
       return;
     }
@@ -315,15 +315,20 @@ function App() {
           Transferencia
         </label>
       </p>
-      <p>
-        Paga con: ${" "}
-        <input type="number" 
-        value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
-        
-      </p>
-      {pagaCon !== "" && (
-        vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
+           {medioPago === "efectivo" && (
+        <>
+          <p>
+            Paga con: ${" "}
+            <input type="number"
+            value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+          </p>
+          {pagaCon !== "" && (
+            vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
+          )}
+        </>
       )}
+
+    
       <button onClick={cobrar}>Cobrar</button>
       {errorCobro !== "" && <p style={{color: "red"}}>{errorCobro}</p>}
     </div>
