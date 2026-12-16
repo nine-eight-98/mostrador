@@ -15,6 +15,13 @@ function App() {
     }
     return JSON.parse(guardados);
   });
+  const [ventas, setVentas] = useState(() => {
+    const guardadas = localStorage.getItem("ventas")
+    if (guardadas === null) {
+      return [];
+    }
+    return JSON.parse(guardadas)
+  })
   const [carrito, setCarrito] = useState([]);
   const [pagaCon, setPagaCon] = useState("");
   const [medioPago, setMedioPago] = useState("efectivo")
@@ -36,6 +43,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("productos", JSON.stringify(productos));
   }, [productos]);
+
+  useEffect(() => {
+    localStorage.setItem("ventas", JSON.stringify(ventas) );
+  }, [ventas])
 
   // --- Productos ---
   function cargarProducto() {
@@ -215,14 +226,21 @@ function App() {
       return !p.esServicio && enCarrito ?  { ...p , stock: p.stock - enCarrito.cantidad  } : p;
     }));
 
+    const venta = { 
+      fecha: new Date().toISOString(),
+      total: total,
+      medioPago: medioPago
+    };
+    setVentas([...ventas, venta])
+
     setCarrito([]);
     setPagaCon("");
     setErrorCobro("")
     setMedioPago("efectivo");
-
     campoEscanearRef.current.focus();
-
   }
+
+
 
   // --- Pantalla ---
   return (
