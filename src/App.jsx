@@ -235,7 +235,8 @@ function App() {
     const venta = { 
       fecha: new Date().toISOString(),
       total: total,
-      medioPago: medioPago
+      medioPago: medioPago,
+      producto: carrito
     };
     setVentas([...ventas, venta])
 
@@ -363,10 +364,16 @@ function App() {
       <p>Total del día: ${totalDelDia}</p>
       <p>Total efectivo: ${totalEfectivo}</p>
       <p>Total transferencia: ${totalTransferencia} </p>
+      
       <ul>
         {[...ventas].reverse().map(v => (
           <li key={v.fecha}>
              ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", {hour12: false})} 
+             <p>
+              {v.producto && v.producto.map(p => (
+              <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+              ))}
+            </p>
           </li>
         )) } 
       </ul>
