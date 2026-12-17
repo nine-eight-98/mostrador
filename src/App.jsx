@@ -35,7 +35,7 @@ function App() {
   const [esServicio, setEsServicio] = useState(false)
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(null);
-  const [errorCaja , setErrorCaja] = useState("")
+  const [errorCaja, setErrorCaja] = useState("")
   const [errorCobro, setErrorCobro] = useState("")
   const campoEscanearRef = useRef(null)
 
@@ -45,21 +45,21 @@ function App() {
   }, [productos]);
 
   useEffect(() => {
-    localStorage.setItem("ventas", JSON.stringify(ventas) );
+    localStorage.setItem("ventas", JSON.stringify(ventas));
   }, [ventas])
 
   // --- Productos ---
   function cargarProducto() {
-    if (nombre.trim() === ""|| precio === "" || !esServicio && stock === "" || codigoBarras.trim() === "") {
+    if (nombre.trim() === "" || precio === "" || !esServicio && stock === "" || codigoBarras.trim() === "") {
       setError("Completá todos los campos");
       return;
     }
-    if (Number(precio) <= 0 || Number(stock) < 0 ) {
+    if (Number(precio) <= 0 || Number(stock) < 0) {
       setError("El precio debe ser mayor a 0 y el stock no puede ser negativo");
       return;
 
     }
-    
+
 
     const repetido = productos.find(p => p.codigo === codigoBarras.trim() && p.codigo !== editando);
 
@@ -72,9 +72,9 @@ function App() {
       setProductos(productos.map(p =>
         p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock), codigo: codigoBarras.trim(), esServicio: esServicio } : p
       ));
-      setCarrito(carrito.map(p => p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio)  , codigo: codigoBarras.trim(), cantidad: esServicio ? p.cantidad : Math.min(Number(stock), p.cantidad) } : p
+      setCarrito(carrito.map(p => p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), codigo: codigoBarras.trim(), cantidad: esServicio ? p.cantidad : Math.min(Number(stock), p.cantidad) } : p
 
-      ).filter(p => p.cantidad > 0 ));
+      ).filter(p => p.cantidad > 0));
 
     } else {
       setProductos([
@@ -102,7 +102,7 @@ function App() {
     setEsServicio(false)
   }
 
- 
+
 
   function borrarProducto(codigo) {
     if (!confirm("¿Seguro que querés borrar este producto?")) return;
@@ -113,7 +113,7 @@ function App() {
       cancelarEdicion()
     }
   }
-  function cancelarEdicion(){
+  function cancelarEdicion() {
     setEditando(null);
     setCodigoBarras("");
     setStock("");
@@ -138,12 +138,12 @@ function App() {
 
   // --- Carrito ---
   function agregarAlCarrito(producto) {
-    if ( !producto.esServicio  && producto.stock === 0 ) return;
+    if (!producto.esServicio && producto.stock === 0) return;
 
     const yaEsta = carrito.find(p => p.codigo === producto.codigo);
 
     if (yaEsta) {
-      if ( !producto.esServicio && yaEsta.cantidad >= producto.stock ) return;
+      if (!producto.esServicio && yaEsta.cantidad >= producto.stock) return;
 
       setCarrito(carrito.map(p =>
         p.codigo === producto.codigo ? { ...p, cantidad: p.cantidad + 1 } : p
@@ -157,34 +157,34 @@ function App() {
   }
 
   function agregarPorCodigo() {
-    const codigo = codigoEscaneado.trim();  
-    setCodigoEscaneado(""); 
+    const codigo = codigoEscaneado.trim();
+    setCodigoEscaneado("");
     const producto = productos.find(p => p.codigo === codigo);
 
 
-  if (!producto) {
-    setErrorCaja("Producto no encontrado");
-    return;
-  }
-  if ( !producto.esServicio && producto.stock === 0) {
-    setErrorCaja("Sin Stock");
-    return;
-  }
+    if (!producto) {
+      setErrorCaja("Producto no encontrado");
+      return;
+    }
+    if (!producto.esServicio && producto.stock === 0) {
+      setErrorCaja("Sin Stock");
+      return;
+    }
 
     // 1. BÚSQUEDA: encontrar este producto en el carrito
-  const enCarrito = carrito.find(p => p.codigo === codigo);
+    const enCarrito = carrito.find(p => p.codigo === codigo);
 
-  // 2. CONDICIÓN: ¿está en el carrito y ya tiene todo el stock?
-  if (!producto.esServicio  && enCarrito && enCarrito.cantidad >= producto.stock ) {
-    setErrorCaja("Ya tiene todo el stock");
-    return;
+    // 2. CONDICIÓN: ¿está en el carrito y ya tiene todo el stock?
+    if (!producto.esServicio && enCarrito && enCarrito.cantidad >= producto.stock) {
+      setErrorCaja("Ya tiene todo el stock");
+      return;
+    }
+
+
+    agregarAlCarrito(producto);
+
+    setErrorCaja("");
   }
-    
-
-  agregarAlCarrito(producto);
- 
-  setErrorCaja("");
-}
 
   function quitarDelCarrito(codigo) {
     setCarrito(carrito.filter(p => p.codigo !== codigo));
@@ -207,13 +207,14 @@ function App() {
   const vuelto = Number(pagaCon) - total;
   const hoy = new Date().toLocaleDateString("es-AR");
   const ventasDeHoy = ventas.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy);
-  const totalDelDia = ventasDeHoy.reduce((acumular, v ) => acumular + v.total, 0)
+  const totalDelDia = ventasDeHoy.reduce((acumular, v) => acumular + v.total, 0)
   const totalEfectivo = ventasDeHoy.filter(v => v.medioPago === "efectivo").reduce((acumular, v) => acumular + v.total, 0);
-  const totalTransferencia = ventasDeHoy.filter(v => v.medioPago === "transferencia").reduce((acumular, v ) => acumular + v.total, 0);
+  const totalTransferencia = ventasDeHoy.filter(v => v.medioPago === "transferencia").reduce((acumular, v) => acumular + v.total, 0);
 
 
   function cobrar() {
-    if ( carrito.length === 0) {
+
+    if (carrito.length === 0) {
       setErrorCobro("El carrito está vacío");
       return;
     }
@@ -221,18 +222,18 @@ function App() {
       setErrorCobro("Ingresa un monto")
       return;
     }
-    if (medioPago === "efectivo" && vuelto < 0 ) {
+    if (medioPago === "efectivo" && vuelto < 0) {
       setErrorCobro("Plata insuficiente")
       return;
     }
-   
+
 
     setProductos(productos.map(p => {
       const enCarrito = carrito.find(c => c.codigo === p.codigo);
-      return !p.esServicio && enCarrito ?  { ...p , stock: p.stock - enCarrito.cantidad  } : p;
+      return !p.esServicio && enCarrito ? { ...p, stock: p.stock - enCarrito.cantidad } : p;
     }));
 
-    const venta = { 
+    const venta = {
       fecha: new Date().toISOString(),
       total: total,
       medioPago: medioPago,
@@ -245,9 +246,17 @@ function App() {
     setErrorCobro("")
     setMedioPago("efectivo");
     campoEscanearRef.current.focus();
+
   }
+  function anularVenta(venta) {
+    if (!confirm("¿Seguro que querés anular esta venta?")) return;
+    setVentas(ventas.filter(v => v.fecha !== venta.fecha));
 
-
+    setProductos(productos.map(p => {
+      const vendido = venta.producto && venta.producto.find(c => c.codigo === p.codigo);
+      return !p.esServicio && vendido ? { ...p, stock: p.stock + vendido.cantidad } : p;
+    }));
+  }
 
   // --- Pantalla ---
   return (
@@ -257,7 +266,7 @@ function App() {
       <h2>Cargar producto</h2>
       <p>
         Codigo:{" "}
-        <input type="text" value = {codigoBarras} onChange = {e => setCodigoBarras(e.target.value)} /> 
+        <input type="text" value={codigoBarras} onChange={e => setCodigoBarras(e.target.value)} />
       </p>
       <p>
         Nombre:{" "}
@@ -269,23 +278,23 @@ function App() {
       </p>
       <p>
         Stock:{" "}
-        <input type="number" value={stock} onChange={e => setStock(e.target.value)} />  
+        <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
         <label>
           <input type="checkbox"
-          checked= {esServicio}
-          onChange={(e) => setEsServicio(e.target.checked)}
-           />
-           Es un servicio (sin stock)
+            checked={esServicio}
+            onChange={(e) => setEsServicio(e.target.checked)}
+          />
+          Es un servicio (sin stock)
         </label>
       </p>
       <button onClick={cargarProducto}>
         {editando !== null ? "Guardar cambios" : "Cargar producto"}
-        
+
       </button >
       {editando !== null && (
         <button onClick={cancelarEdicion}>
-        Cancelar 
-      </button> 
+          Cancelar
+        </button>
       )}
 
       {error !== "" && <p style={{ color: "red" }}>{error}</p>}
@@ -302,13 +311,13 @@ function App() {
           </li>
         ))}
       </ul>
-      
+
       <p>
         Escanear código: {" "}
-        <input type="text" autoFocus ref={campoEscanearRef} value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)} 
-        onKeyDown={e => {
-        if (e.key === "Enter") agregarPorCodigo();
-        }}
+        <input type="text" autoFocus ref={campoEscanearRef} value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === "Enter") agregarPorCodigo();
+          }}
         />
       </p>
       {errorCaja !== "" && <p style={{ color: "red" }}>{errorCaja}</p>}
@@ -317,7 +326,7 @@ function App() {
       <ul>
         {carrito.map(p => (
           <li key={p.codigo}>
-           {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+            {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
             <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
             <button onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
           </li>
@@ -328,27 +337,27 @@ function App() {
       <p>
         Medio de pago: {" "}
         <label>
-          <input 
-          type="radio" 
-          checked= {medioPago === "efectivo"} 
-          onChange={() => setMedioPago("efectivo")}/>
+          <input
+            type="radio"
+            checked={medioPago === "efectivo"}
+            onChange={() => setMedioPago("efectivo")} />
           Efectivo
         </label>
-        
+
         <label>
-          <input 
-          type="radio"
-          checked= {medioPago === "transferencia"}
-          onChange={() => setMedioPago("transferencia")}/>
+          <input
+            type="radio"
+            checked={medioPago === "transferencia"}
+            onChange={() => setMedioPago("transferencia")} />
           Transferencia
         </label>
       </p>
-           {medioPago === "efectivo" && (
+      {medioPago === "efectivo" && (
         <>
           <p>
             Paga con: ${" "}
             <input type="number"
-            value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+              value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
           </p>
           {pagaCon !== "" && (
             vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
@@ -356,26 +365,28 @@ function App() {
         </>
       )}
 
-    
+
       <button onClick={cobrar}>Cobrar</button>
-      {errorCobro !== "" && <p style={{color: "red"}}>{errorCobro}</p>}
+      {errorCobro !== "" && <p style={{ color: "red" }}>{errorCobro}</p>}
 
       <h2>Historial de Ventas</h2>
       <p>Total del día: ${totalDelDia}</p>
       <p>Total efectivo: ${totalEfectivo}</p>
       <p>Total transferencia: ${totalTransferencia} </p>
-      
+
       <ul>
         {[...ventas].reverse().map(v => (
           <li key={v.fecha}>
-             ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", {hour12: false})} 
-             <p>
+            ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
+            <p>
               {v.producto && v.producto.map(p => (
-              <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+                <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
               ))}
             </p>
+
+            <button onClick={() => anularVenta(v)}>Anular</button>
           </li>
-        )) } 
+        ))}
       </ul>
     </div>
 
