@@ -208,6 +208,9 @@ function App() {
   const hoy = new Date().toLocaleDateString("es-AR");
   const ventasDeHoy = ventas.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy);
   const totalDelDia = ventasDeHoy.reduce((acumular, v ) => acumular + v.total, 0)
+  const totalEfectivo = ventasDeHoy.filter(v => v.medioPago === "efectivo").reduce((acumular, v) => acumular + v.total, 0);
+  const totalTransferencia = ventasDeHoy.filter(v => v.medioPago === "transferencia").reduce((acumular, v ) => acumular + v.total, 0);
+
 
   function cobrar() {
     if ( carrito.length === 0) {
@@ -358,6 +361,8 @@ function App() {
 
       <h2>Historial de Ventas</h2>
       <p>Total del día: ${totalDelDia}</p>
+      <p>Total efectivo: ${totalEfectivo}</p>
+      <p>Total transferencia: ${totalTransferencia} </p>
       <ul>
         {[...ventas].reverse().map(v => (
           <li key={v.fecha}>
