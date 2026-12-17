@@ -139,12 +139,18 @@ function App() {
 
   // --- Carrito ---
   function agregarAlCarrito(producto) {
-    if (!producto.esServicio && producto.stock === 0) return;
+    if (!producto.esServicio && producto.stock === 0) {
+      setErrorCaja("Sin stock")
+      return;
+    }
 
     const yaEsta = carrito.find(p => p.codigo === producto.codigo);
 
     if (yaEsta) {
-      if (!producto.esServicio && yaEsta.cantidad >= producto.stock) return;
+      if (!producto.esServicio && yaEsta.cantidad >= producto.stock) {
+        setErrorCaja("Ya tiene todo el stock")
+        return;
+      }
 
       setCarrito(carrito.map(p =>
         p.codigo === producto.codigo ? { ...p, cantidad: p.cantidad + 1 } : p
@@ -155,6 +161,8 @@ function App() {
         { codigo: producto.codigo, nombre: producto.nombre, precio: producto.precio, cantidad: 1 },
       ]);
     }
+    setErrorCaja("")
+
   }
 
   function agregarPorCodigo() {
@@ -166,26 +174,11 @@ function App() {
     if (!producto) {
       setErrorCaja("Producto no encontrado");
       return;
+    
     }
-    if (!producto.esServicio && producto.stock === 0) {
-      setErrorCaja("Sin Stock");
-      return;
-    }
-
-    // 1. BÚSQUEDA: encontrar este producto en el carrito
-    const enCarrito = carrito.find(p => p.codigo === codigo);
-
-    // 2. CONDICIÓN: ¿está en el carrito y ya tiene todo el stock?
-    if (!producto.esServicio && enCarrito && enCarrito.cantidad >= producto.stock) {
-      setErrorCaja("Ya tiene todo el stock");
-      return;
-    }
-
-
     agregarAlCarrito(producto);
-
-    setErrorCaja("");
   }
+
 
   function quitarDelCarrito(codigo) {
     setCarrito(carrito.filter(p => p.codigo !== codigo));
