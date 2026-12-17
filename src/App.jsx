@@ -26,6 +26,7 @@ function App() {
   const [pagaCon, setPagaCon] = useState("");
   const [medioPago, setMedioPago] = useState("efectivo")
   const [codigoEscaneado, setCodigoEscaneado] = useState("");
+  const [busqueda, setBusqueda] = useState("")
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
@@ -262,7 +263,10 @@ function App() {
   return (
     <div>
       <h1>Punto de venta</h1>
-
+      <p>
+        Busqueda {" "}
+        <input type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} />
+      </p>
       <h2>Cargar producto</h2>
       <p>
         Codigo:{" "}
@@ -279,6 +283,7 @@ function App() {
       <p>
         Stock:{" "}
         <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
+
         <label>
           <input type="checkbox"
             checked={esServicio}
@@ -300,7 +305,7 @@ function App() {
       {error !== "" && <p style={{ color: "red" }}>{error}</p>}
       <h2>Productos</h2>
       <ul>
-        {productos.map(p => (
+        {productos.filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase())).map(p => (
           <li key={p.codigo}>
             [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
             <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
