@@ -306,8 +306,9 @@ function App() {
       <h2>Productos</h2>
       <ul>
         {productos.filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase())).map(p => (
-          <li key={p.codigo}>
+          <li key={p.codigo} style={{color: !p.esServicio && p.stock <= 3 ? "red" : "inherit"}}>
             [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
+
             <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
             <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
             <button onClick={() => borrarProducto(p.codigo)}>Borrar</button>
