@@ -376,10 +376,11 @@ function App() {
       </div>
       <div className="seccion">
         <h2>Historial de Ventas</h2>
-        <p>Total del día: ${totalDelDia}</p>
-        <p>Total efectivo: ${totalEfectivo}</p>
-        <p>Total transferencia: ${totalTransferencia} </p>
-
+        <div className="resumen-totales">
+          <p className="tarjeta-total">Total del día: ${totalDelDia}</p>
+          <p className="tarjeta-total">Total efectivo: ${totalEfectivo}</p>
+          <p className="tarjeta-total">Total transferencia: ${totalTransferencia} </p>
+        </div>
         <ul>
           {[...ventas].reverse().map(v => (
             <li key={v.fecha} className="venta">
