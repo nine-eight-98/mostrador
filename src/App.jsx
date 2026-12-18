@@ -257,10 +257,6 @@ function App() {
   return (
     <div className="app">
       <h1>Punto de venta</h1>
-      <p>
-        Busqueda: {" "}
-        <input type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} />
-      </p>
       <div className="seccion formulario">
         <h2>Cargar producto</h2>
         <p>
@@ -300,7 +296,10 @@ function App() {
         {error !== "" && <p className="error">{error}</p>}
       </div>
       <div className="seccion">
-        <h2>Productos</h2>
+        <div className="encabezado-seccion">
+          <h2>Productos</h2>
+          <input placeholder="Buscar producto..." type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} />
+        </div>
         <ul className="lista-productos">
 
           {productos.filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase())).map(p => (
@@ -326,6 +325,7 @@ function App() {
         </p>
         {errorCaja !== "" && <p className="error">{errorCaja}</p>}
         <h2>Carrito</h2>
+        {carrito.length === 0 && <p className="carrito-vacio"> El carrito tiene 0 elementos</p>}
         <ul>
           {carrito.map(p => (
             <li key={p.codigo} className="fila-producto">

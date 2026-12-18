@@ -184,3 +184,13 @@ label {
   font-size: 18px;
   flex: 1;
 }
+
+.carrito-vacio {
+  color: #999;
+}
+
+.encabezado-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
