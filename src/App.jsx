@@ -301,18 +301,16 @@ function App() {
       </div>
       <div className="seccion">
         <h2>Productos</h2>
-        <ul>
+        <ul className="lista-productos">
+
           {productos.filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase())).map(p => (
-            <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto" }>
+            <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto"}>
               <span className="producto-info">
-              [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
+                [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
               </span>
               <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
               <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
-            
               <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
-           
-
             </li>
           ))}
         </ul>
@@ -327,16 +325,16 @@ function App() {
           />
         </p>
         {errorCaja !== "" && <p style={{ color: "red" }}>{errorCaja}</p>}
-          <h2>Carrito</h2>
-          <ul>
-            {carrito.map(p => (
-              <li key={p.codigo}>
-                {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
-                <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
-                <button onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
-              </li>
-            ))}
-          </ul>
+        <h2>Carrito</h2>
+        <ul>
+          {carrito.map(p => (
+            <li key={p.codigo}>
+              {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+              <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
+              <button onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
+            </li>
+          ))}
+        </ul>
 
         <h2 className="total">Total: ${total}</h2>
         <p>
@@ -371,7 +369,7 @@ function App() {
         )}
 
 
-        <button className= "btn-cobrar" onClick={cobrar}>Cobrar</button>
+        <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
         {errorCobro !== "" && <p style={{ color: "red" }}>{errorCobro}</p>}
       </div>
       <div className="seccion">

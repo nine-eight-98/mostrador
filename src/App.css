@@ -130,3 +130,9 @@ label {
 .stock-bajo {
   color: var(--color-peligro);
 }
+
+.lista-productos {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
