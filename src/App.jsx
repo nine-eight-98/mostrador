@@ -383,14 +383,15 @@ function App() {
         </div>
         <ul>
           {[...ventas].reverse().map(v => (
-            <li key={v.fecha} className="venta">
-              ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
-              <p>
-                {v.producto && v.producto.map(p => (
-                  <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
-                ))}
-              </p>
-
+            <li key={v.fecha} className="venta fila-producto" >
+              <div className="producto-info">
+                ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
+                <p>
+                  {v.producto && v.producto.map(p => (
+                    <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+                  ))}
+                </p>
+              </div>
               <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
             </li>
           ))}
