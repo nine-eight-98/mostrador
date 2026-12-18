@@ -334,7 +334,6 @@ function App() {
               </span>
               <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
               <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
-
             </li>
           ))}
         </ul>
@@ -366,7 +365,7 @@ function App() {
                 value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
             </p>
             {pagaCon !== "" && (
-              vuelto >= 0 ? <h2>Tu vuelto es de: ${vuelto}</h2> : <p>Falta dinero</p>
+              vuelto >= 0 ? <h2 className="vuelto">Tu vuelto es de: ${vuelto}</h2> : <p className="falta-dinero">Falta dinero</p>
             )}
           </>
         )}
