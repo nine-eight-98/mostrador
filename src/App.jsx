@@ -23,11 +23,21 @@ function App() {
     }
     return JSON.parse(guardadas)
   })
+
+  const [clientes, setClientes] = useState(() => {
+    const guardados = localStorage.getItem("clientes");
+    if (guardados === null) {
+      return [];
+    }
+    return JSON.parse(guardados)
+  })
+
   const [carrito, setCarrito] = useState([]);
   const [pagaCon, setPagaCon] = useState("");
   const [medioPago, setMedioPago] = useState("efectivo")
   const [codigoEscaneado, setCodigoEscaneado] = useState("");
   const [busqueda, setBusqueda] = useState("")
+  const [nombreCliente, setNombreCliente] = useState("")
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
@@ -49,6 +59,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("ventas", JSON.stringify(ventas));
   }, [ventas])
+
+  useEffect(() => {
+    localStorage.setItem("clientes", JSON.stringify(clientes));
+  }, [clientes])
 
   // --- Productos ---
   function cargarProducto() {
@@ -252,9 +266,22 @@ function App() {
       return !p.esServicio && vendido ? { ...p, stock: p.stock + vendido.cantidad } : p;
     }));
   }
+  // ---- Clientes -----
+  function agregarCliente() {
+    if (nombreCliente.trim() === "") {
+      return;
+    }
+    setClientes([
+      ...clientes,
+      {
+        id: Date.now().toString(),
+        nombre: nombreCliente.trim()
+      },
+    ])
+    setNombreCliente("");
+  }
 
   // --- Pantalla ---
-    // --- Pantalla ---
   return (
     <div className="app">
       <h1 className="titulo">Punto de venta</h1>
@@ -390,6 +417,27 @@ function App() {
           <button onClick={cancelarEdicion}>Cancelar</button>
         )}
         {error !== "" && <p className="error">{error}</p>}
+      </div>
+
+      {/* ===== CLIENTES ===== */}
+      <div className="seccion">
+        <h2>Clientes</h2>
+        <p>
+          <input
+            type="text"
+            placeholder="Nombre del cliente"
+            value={nombreCliente}
+            onChange={e => setNombreCliente(e.target.value)}
+          />{" "}
+          <button onClick={agregarCliente}>Agregar cliente</button>
+        </p>
+        <ul>
+          {clientes.map(c => (
+            <li key={c.id} className="fila-producto">
+              <span className="producto-info">{c.nombre}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* ===== HISTORIAL ===== */}
