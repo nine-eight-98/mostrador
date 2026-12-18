@@ -328,10 +328,13 @@ function App() {
         <h2>Carrito</h2>
         <ul>
           {carrito.map(p => (
-            <li key={p.codigo}>
-              {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+            <li key={p.codigo} className="fila-producto">
+              <span className="producto-info">
+                {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+              </span>
               <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
-              <button onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
+              <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
+
             </li>
           ))}
         </ul>
@@ -388,7 +391,7 @@ function App() {
                 ))}
               </p>
 
-              <button onClick={() => anularVenta(v)}>Anular</button>
+              <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
             </li>
           ))}
         </ul>
