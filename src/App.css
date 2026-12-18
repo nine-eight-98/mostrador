@@ -136,3 +136,18 @@ label {
   overflow-y: auto;
   padding-right: 8px;
 }
+
+.formulario p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formulario input[type="text"],
+.formulario input[type="number"] {
+  width: 250px;
+}
+
+.etiqueta {
+  width: 70px;
+}

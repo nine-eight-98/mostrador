@@ -258,25 +258,25 @@ function App() {
     <div className="app">
       <h1>Punto de venta</h1>
       <p>
-        Busqueda {" "}
+        Busqueda: {" "}
         <input type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} />
       </p>
-      <div className="seccion">
+      <div className="seccion formulario">
         <h2>Cargar producto</h2>
         <p>
-          Codigo:{" "}
+          <span className="etiqueta">Codigo:</span>
           <input type="text" value={codigoBarras} onChange={e => setCodigoBarras(e.target.value)} />
         </p>
         <p>
-          Nombre:{" "}
+          <span className="etiqueta">Nombre:</span>
           <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} />
         </p>
         <p>
-          Precio:{" "}
+          <span className="etiqueta">Precio:</span>
           <input type="number" value={precio} onChange={e => setPrecio(e.target.value)} />
         </p>
         <p>
-          Stock:{" "}
+          <span className="etiqueta">Stock:</span>
           <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
 
           <label>
@@ -324,7 +324,7 @@ function App() {
             }}
           />
         </p>
-        {errorCaja !== "" && <p style={{ color: "red" }}>{errorCaja}</p>}
+        {errorCaja !== "" && <p className="error">{errorCaja}</p>}
         <h2>Carrito</h2>
         <ul>
           {carrito.map(p => (
@@ -370,7 +370,7 @@ function App() {
 
 
         <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
-        {errorCobro !== "" && <p style={{ color: "red" }}>{errorCobro}</p>}
+        {errorCobro !== "" && <p className="error">{errorCobro}</p>}
       </div>
       <div className="seccion">
         <h2>Historial de Ventas</h2>
