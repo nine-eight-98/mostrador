@@ -254,9 +254,109 @@ function App() {
   }
 
   // --- Pantalla ---
+    // --- Pantalla ---
   return (
     <div className="app">
-      <h1>Punto de venta</h1>
+      <h1 className="titulo">Punto de venta</h1>
+
+      {/* ===== CAJA ===== */}
+      <div className="seccion">
+        <p>
+          Escanear código:{" "}
+          <input
+            type="text"
+            autoFocus
+            ref={campoEscanearRef}
+            value={codigoEscaneado}
+            onChange={e => setCodigoEscaneado(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === "Enter") agregarPorCodigo();
+            }}
+          />
+        </p>
+        {errorCaja !== "" && <p className="error">{errorCaja}</p>}
+
+        <h2>Carrito</h2>
+        {carrito.length === 0 && <p className="carrito-vacio">El carrito tiene 0 elementos</p>}
+        <ul>
+          {carrito.map(p => (
+            <li key={p.codigo} className="fila-producto">
+              <span className="producto-info">
+                {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+              </span>
+              <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
+              <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="total">Total: ${total}</h2>
+        <p>
+          Medio de pago:{" "}
+          <label>
+            <input
+              type="radio"
+              checked={medioPago === "efectivo"}
+              onChange={() => setMedioPago("efectivo")}
+            />
+            Efectivo
+          </label>
+          <label>
+            <input
+              type="radio"
+              checked={medioPago === "transferencia"}
+              onChange={() => setMedioPago("transferencia")}
+            />
+            Transferencia
+          </label>
+        </p>
+
+        {medioPago === "efectivo" && (
+          <>
+            <p>
+              Paga con: ${" "}
+              <input type="number" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+            </p>
+            {pagaCon !== "" && (
+              vuelto >= 0
+                ? <h2 className="vuelto">Tu vuelto es de: ${vuelto}</h2>
+                : <p className="falta-dinero">Falta dinero</p>
+            )}
+          </>
+        )}
+
+        <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
+        {errorCobro !== "" && <p className="error">{errorCobro}</p>}
+      </div>
+
+      {/* ===== PRODUCTOS ===== */}
+      <div className="seccion">
+        <div className="encabezado-seccion">
+          <h2>Productos</h2>
+          <input
+            placeholder="Buscar producto..."
+            type="text"
+            value={busqueda}
+            onChange={e => setBusqueda(e.target.value)}
+          />
+        </div>
+        <ul className="lista-productos">
+          {productos
+            .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
+            .map(p => (
+              <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto"}>
+                <span className="producto-info">
+                  [{p.codigo}] {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
+                </span>
+                <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
+                <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
+                <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
+              </li>
+            ))}
+        </ul>
+      </div>
+
+      {/* ===== CARGAR PRODUCTO ===== */}
       <div className="seccion formulario">
         <h2>Cargar producto</h2>
         <p>
@@ -274,116 +374,35 @@ function App() {
         <p>
           <span className="etiqueta">Stock:</span>
           <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
-
           <label>
-            <input type="checkbox"
+            <input
+              type="checkbox"
               checked={esServicio}
-              onChange={(e) => setEsServicio(e.target.checked)}
+              onChange={e => setEsServicio(e.target.checked)}
             />
             Es un servicio (sin stock)
           </label>
         </p>
         <button onClick={cargarProducto}>
           {editando !== null ? "Guardar cambios" : "Cargar producto"}
-
-        </button >
+        </button>
         {editando !== null && (
-          <button onClick={cancelarEdicion}>
-            Cancelar
-          </button>
+          <button onClick={cancelarEdicion}>Cancelar</button>
         )}
-
         {error !== "" && <p className="error">{error}</p>}
       </div>
-      <div className="seccion">
-        <div className="encabezado-seccion">
-          <h2>Productos</h2>
-          <input placeholder="Buscar producto..." type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} />
-        </div>
-        <ul className="lista-productos">
 
-          {productos.filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase())).map(p => (
-            <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto"}>
-              <span className="producto-info">
-                [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
-              </span>
-              <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
-              <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
-              <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="seccion">
-        <p>
-          Escanear código: {" "}
-          <input type="text" autoFocus ref={campoEscanearRef} value={codigoEscaneado} onChange={e => setCodigoEscaneado(e.target.value)}
-            onKeyDown={e => {
-              if (e.key === "Enter") agregarPorCodigo();
-            }}
-          />
-        </p>
-        {errorCaja !== "" && <p className="error">{errorCaja}</p>}
-        <h2>Carrito</h2>
-        {carrito.length === 0 && <p className="carrito-vacio"> El carrito tiene 0 elementos</p>}
-        <ul>
-          {carrito.map(p => (
-            <li key={p.codigo} className="fila-producto">
-              <span className="producto-info">
-                {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
-              </span>
-              <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
-              <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="total">Total: ${total}</h2>
-        <p>
-          Medio de pago: {" "}
-          <label>
-            <input
-              type="radio"
-              checked={medioPago === "efectivo"}
-              onChange={() => setMedioPago("efectivo")} />
-            Efectivo
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              checked={medioPago === "transferencia"}
-              onChange={() => setMedioPago("transferencia")} />
-            Transferencia
-          </label>
-        </p>
-        {medioPago === "efectivo" && (
-          <>
-            <p>
-              Paga con: ${" "}
-              <input type="number"
-                value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
-            </p>
-            {pagaCon !== "" && (
-              vuelto >= 0 ? <h2 className="vuelto">Tu vuelto es de: ${vuelto}</h2> : <p className="falta-dinero">Falta dinero</p>
-            )}
-          </>
-        )}
-
-
-        <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
-        {errorCobro !== "" && <p className="error">{errorCobro}</p>}
-      </div>
+      {/* ===== HISTORIAL ===== */}
       <div className="seccion">
         <h2>Historial de Ventas</h2>
         <div className="resumen-totales">
           <p className="tarjeta-total">Total del día: ${totalDelDia}</p>
           <p className="tarjeta-total">Total efectivo: ${totalEfectivo}</p>
-          <p className="tarjeta-total">Total transferencia: ${totalTransferencia} </p>
+          <p className="tarjeta-total">Total transferencia: ${totalTransferencia}</p>
         </div>
         <ul>
           {[...ventas].reverse().map(v => (
-            <li key={v.fecha} className="venta fila-producto" >
+            <li key={v.fecha} className="venta fila-producto">
               <div className="producto-info">
                 ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
                 <p>
@@ -398,8 +417,7 @@ function App() {
         </ul>
       </div>
     </div>
-
   );
 }
 
-export default App;
+export default App; 

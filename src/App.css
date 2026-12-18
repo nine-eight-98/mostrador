@@ -194,3 +194,13 @@ label {
   align-items: center;
   justify-content: space-between;
 }
+.seccion h2 {
+  margin-top: 0;
+}
+
+.titulo {
+  color: var(--color-principal);
+  text-align: center;
+  border-bottom: 1px solid var(--color-principal);
+  padding-bottom: 8px; 
+}
