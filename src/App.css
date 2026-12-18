@@ -82,6 +82,10 @@ input:focus {
   border-color: var(--color-principal);
   outline: none;
 }
+label {
+  margin-right: 16px;
+  cursor: pointer;
+}
 
 .total {
   background-color: #eff6ff;
@@ -107,4 +111,22 @@ input:focus {
 
 .venta:last-child {
   border-bottom: none;
+}
+
+.error {
+  color: var(--color-peligro);
+}
+
+.btn-cobrar {
+  width: 100%;
+  padding: 14px;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+
+
+.stock-bajo {
+  color: var(--color-peligro);
 }

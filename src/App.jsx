@@ -297,13 +297,13 @@ function App() {
           </button>
         )}
 
-        {error !== "" && <p style={{ color: "red" }}>{error}</p>}
+        {error !== "" && <p className="error">{error}</p>}
       </div>
       <div className="seccion">
         <h2>Productos</h2>
         <ul>
           {productos.filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase())).map(p => (
-            <li key={p.codigo} className="fila-producto" style={{ color: !p.esServicio && p.stock <= 3 ? "red" : "inherit" }}>
+            <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto" }>
               <span className="producto-info">
               [{p.codigo}]  {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
               </span>
@@ -371,7 +371,7 @@ function App() {
         )}
 
 
-        <button onClick={cobrar}>Cobrar</button>
+        <button className= "btn-cobrar" onClick={cobrar}>Cobrar</button>
         {errorCobro !== "" && <p style={{ color: "red" }}>{errorCobro}</p>}
       </div>
       <div className="seccion">
