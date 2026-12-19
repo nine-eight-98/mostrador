@@ -217,10 +217,10 @@ function App() {
   const vuelto = Number(pagaCon) - total;
   const hoy = new Date().toLocaleDateString("es-AR");
   const ventasDeHoy = ventas.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy);
-  const totalDelDia = ventasDeHoy.reduce((acumular, v) => acumular + v.total, 0)
   const totalEfectivo = ventasDeHoy.filter(v => v.medioPago === "efectivo").reduce((acumular, v) => acumular + v.total, 0);
   const totalTransferencia = ventasDeHoy.filter(v => v.medioPago === "transferencia").reduce((acumular, v) => acumular + v.total, 0);
-
+  const totalDelDia = totalEfectivo + totalTransferencia
+  const totalFiado = ventasDeHoy.filter(v => v.medioPago === "fiado").reduce((acumular, v) => acumular + v.total, 0)
 
   function cobrar() {
 
@@ -483,6 +483,7 @@ function App() {
           <p className="tarjeta-total">Total del día: ${totalDelDia}</p>
           <p className="tarjeta-total">Total efectivo: ${totalEfectivo}</p>
           <p className="tarjeta-total">Total transferencia: ${totalTransferencia}</p>
+          <p className="tarjeta-total">Total fiado: ${totalFiado}</p>
         </div>
         <ul>
           {[...ventas].reverse().map(v => (
