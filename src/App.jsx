@@ -32,6 +32,14 @@ function App() {
     return JSON.parse(guardados)
   })
 
+  const [pagos, setPagos] = useState(() => {
+    const guardados = localStorage.getItem("pagos");
+    if (guardados === null) {
+      return [];
+    }
+    return JSON.parse(guardados)
+  })
+
   const [carrito, setCarrito] = useState([]);
   const [pagaCon, setPagaCon] = useState("");
   const [medioPago, setMedioPago] = useState("efectivo")
@@ -64,6 +72,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("clientes", JSON.stringify(clientes));
   }, [clientes])
+
+  useEffect(() => {
+    localStorage.setItem("pagos", JSON.stringify(pagos));
+  }, [pagos])
 
   // --- Productos ---
   function cargarProducto() {
@@ -296,6 +308,36 @@ function App() {
     return cliente.nombre
   }
 
+  function calcularDeuda(id) {
+    const ventasDelCliente = ventas.filter(v => v.clienteId === id);
+
+    const deuda = ventasDelCliente.reduce((acumular, v) => acumular + v.total, 0);
+    const pagosDelCliente = pagos.filter(p => p.clienteId === id);           
+    const pagado = pagosDelCliente.reduce((acumular, p) => acumular + p.monto, 0);     
+
+    return deuda - pagado;
+
+  }
+
+  function registrarPago(id) {
+    const monto = prompt("¿Cuánto paga?");
+
+    if (monto === null || monto === "" || Number(monto) <= 0) {
+      return;
+    }
+
+    setPagos([
+      ...pagos,
+      {
+        clienteId: id,
+        monto: Number(monto),
+        fecha: new Date().toISOString()
+      }
+    ])
+  }
+
+
+
 
   // --- Pantalla ---
   return (
@@ -470,10 +512,14 @@ function App() {
         <ul>
           {clientes.map(c => (
             <li key={c.id} className="fila-producto">
-              <span className="producto-info">{c.nombre}</span>
+              <span className="producto-info">{c.nombre} | debe ${calcularDeuda(c.id)}</span>
+              <button  onClick={() => registrarPago(c.id)}>Registrar pago</button>
+
             </li>
           ))}
         </ul>
+
+
       </div>
 
       {/* ===== HISTORIAL ===== */}
