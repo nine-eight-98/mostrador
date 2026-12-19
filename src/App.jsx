@@ -38,6 +38,7 @@ function App() {
   const [codigoEscaneado, setCodigoEscaneado] = useState("");
   const [busqueda, setBusqueda] = useState("")
   const [nombreCliente, setNombreCliente] = useState("")
+  const [clienteFiado, setClienteFiado] = useState("")
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
@@ -235,6 +236,10 @@ function App() {
       setErrorCobro("Plata insuficiente")
       return;
     }
+    if (medioPago === "fiado" && clienteFiado === "") {
+      setErrorCobro("Elegí un cliente")
+      return;
+    }
 
 
     setProductos(productos.map(p => {
@@ -246,7 +251,8 @@ function App() {
       fecha: new Date().toISOString(),
       total: total,
       medioPago: medioPago,
-      producto: carrito
+      producto: carrito,
+      clienteId: medioPago === "fiado" ? clienteFiado : null
     };
     setVentas([...ventas, venta])
 
@@ -254,6 +260,7 @@ function App() {
     setPagaCon("");
     setErrorCobro("")
     setMedioPago("efectivo");
+    setClienteFiado("")
     campoEscanearRef.current.focus();
 
   }
@@ -280,6 +287,15 @@ function App() {
     ])
     setNombreCliente("");
   }
+
+  function buscarNombreCliente(id) {
+    const cliente = clientes.find(c => c.id === id)
+    if (!cliente) {
+      return "Cliente borrado"
+    }
+    return cliente.nombre
+  }
+
 
   // --- Pantalla ---
   return (
@@ -336,6 +352,14 @@ function App() {
             />
             Transferencia
           </label>
+          <label>
+            <input
+              type="radio"
+              checked={medioPago === "fiado"}
+              onChange={() => setMedioPago("fiado")}
+            />
+            Fiado
+          </label>
         </p>
 
         {medioPago === "efectivo" && (
@@ -350,6 +374,18 @@ function App() {
                 : <p className="falta-dinero">Falta dinero</p>
             )}
           </>
+        )}
+
+        {medioPago === "fiado" && (
+          <p>
+            Cliente:{" "}
+            <select value={clienteFiado} onChange={e => setClienteFiado(e.target.value)}>
+              <option value="">-- Elegí un cliente --</option>
+              {clientes.map(c => (
+                <option key={c.id} value={c.id}>{c.nombre}</option>
+              ))}
+            </select>
+          </p>
         )}
 
         <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
@@ -452,7 +488,7 @@ function App() {
           {[...ventas].reverse().map(v => (
             <li key={v.fecha} className="venta fila-producto">
               <div className="producto-info">
-                ${v.total} | {v.medioPago} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
+                ${v.total} | {v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
                 <p>
                   {v.producto && v.producto.map(p => (
                     <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
