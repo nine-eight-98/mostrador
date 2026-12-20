@@ -342,6 +342,13 @@ function App() {
         fecha: new Date().toISOString()
       }
     ])
+
+
+  }
+
+  function anularPago(pago) {
+    if (!confirm("¿Seguro que querés anular este pago?")) return;
+    setPagos(pagos.filter(p => p.fecha !== pago.fecha));
   }
 
 
@@ -524,7 +531,8 @@ function App() {
                 {c.nombre} | debe ${calcularDeuda(c.id)}
                 {pagos.filter(p => p.clienteId === c.id).map(p => (
                   <p key={p.fecha}>
-                    Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })}
+                    Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {""}
+                    <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
                   </p>
                 ))}
               </div>
