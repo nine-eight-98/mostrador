@@ -176,6 +176,7 @@ label {
 .resumen-totales {
   display: flex;
   gap: 8px; 
+  flex-wrap: wrap;
 }
 
 .carrito-vacio {
