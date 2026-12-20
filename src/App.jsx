@@ -312,8 +312,8 @@ function App() {
     const ventasDelCliente = ventas.filter(v => v.clienteId === id);
 
     const deuda = ventasDelCliente.reduce((acumular, v) => acumular + v.total, 0);
-    const pagosDelCliente = pagos.filter(p => p.clienteId === id);           
-    const pagado = pagosDelCliente.reduce((acumular, p) => acumular + p.monto, 0);     
+    const pagosDelCliente = pagos.filter(p => p.clienteId === id);
+    const pagado = pagosDelCliente.reduce((acumular, p) => acumular + p.monto, 0);
 
     return deuda - pagado;
 
@@ -322,7 +322,13 @@ function App() {
   function registrarPago(id) {
     const monto = prompt("¿Cuánto paga?");
 
-    if (monto === null || monto === "" || Number(monto) <= 0) {
+    if (monto === null || monto === "" || Number(monto) <= 0 || isNaN(Number(monto))) {
+      return;
+    }
+
+
+    if (Number(monto) > calcularDeuda(id)) {
+      alert("El monto es mayor a la deuda, debe pagar: $" + calcularDeuda(id))
       return;
     }
 
@@ -513,7 +519,7 @@ function App() {
           {clientes.map(c => (
             <li key={c.id} className="fila-producto">
               <span className="producto-info">{c.nombre} | debe ${calcularDeuda(c.id)}</span>
-              <button  onClick={() => registrarPago(c.id)}>Registrar pago</button>
+              <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
 
             </li>
           ))}
