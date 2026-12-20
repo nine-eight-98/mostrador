@@ -351,6 +351,14 @@ function App() {
     setPagos(pagos.filter(p => p.fecha !== pago.fecha));
   }
 
+  function borrarCliente(id) {
+    if (calcularDeuda(id) > 0) {
+      alert("No es posible borrar, debe pagar: $" + calcularDeuda(id));
+      return;
+    }
+    if (!confirm("¿Seguro que querés borrar este cliente?")) return;
+    setClientes(clientes.filter(c => c.id !== id));
+  }
 
 
 
@@ -531,12 +539,13 @@ function App() {
                 {c.nombre} | debe ${calcularDeuda(c.id)}
                 {pagos.filter(p => p.clienteId === c.id).map(p => (
                   <p key={p.fecha}>
-                    Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {""}
+                    Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
                     <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
                   </p>
                 ))}
               </div>
               <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
+              <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button> 
             </li>
           ))}
         </ul>
