@@ -517,10 +517,16 @@ function App() {
         </p>
         <ul>
           {clientes.map(c => (
-            <li key={c.id} className="fila-producto">
-              <span className="producto-info">{c.nombre} | debe ${calcularDeuda(c.id)}</span>
+            <li key={c.id} className="venta fila-producto">
+              <div className="producto-info">
+                {c.nombre} | debe ${calcularDeuda(c.id)}
+                {pagos.filter(p => p.clienteId === c.id).map(p => (
+                  <p key={p.fecha}>
+                    Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })}
+                  </p>
+                ))}
+              </div>
               <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
-
             </li>
           ))}
         </ul>
