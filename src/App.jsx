@@ -233,6 +233,8 @@ function App() {
   const totalTransferencia = ventasDeHoy.filter(v => v.medioPago === "transferencia").reduce((acumular, v) => acumular + v.total, 0);
   const totalDelDia = totalEfectivo + totalTransferencia
   const totalFiado = ventasDeHoy.filter(v => v.medioPago === "fiado").reduce((acumular, v) => acumular + v.total, 0)
+  const cobrosFiadoHoy = pagos.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy).reduce((acumular, v) => acumular + v.monto, 0)
+
 
   function cobrar() {
 
@@ -538,10 +540,26 @@ function App() {
       <div className="seccion">
         <h2>Historial de Ventas</h2>
         <div className="resumen-totales">
-          <p className="tarjeta-total">Total del día: ${totalDelDia}</p>
-          <p className="tarjeta-total">Total efectivo: ${totalEfectivo}</p>
-          <p className="tarjeta-total">Total transferencia: ${totalTransferencia}</p>
-          <p className="tarjeta-total">Total fiado: ${totalFiado}</p>
+          <div className="tarjeta-total">
+            <span className="tarjeta-titulo">Total del día</span>
+            <span className="tarjeta-numero">${totalDelDia}</span>
+          </div>
+          <div className="tarjeta-total">
+            <span className="tarjeta-titulo">Total efectivo</span>
+            <span className="tarjeta-numero">${totalEfectivo}</span>
+          </div>
+          <div className="tarjeta-total">
+            <span className="tarjeta-titulo">Total transferencia</span>
+            <span className="tarjeta-numero">${totalTransferencia}</span>
+          </div>
+          <div className="tarjeta-total">
+            <span className="tarjeta-titulo">Total fiado</span>
+            <span className="tarjeta-numero">${totalFiado}</span>
+          </div>
+          <div className="tarjeta-total">
+            <span className="tarjeta-titulo">Cobro de fiado</span>
+            <span className="tarjeta-numero">${cobrosFiadoHoy}</span>
+          </div>
         </div>
         <ul>
           {[...ventas].reverse().map(v => (
