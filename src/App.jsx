@@ -290,6 +290,11 @@ function App() {
       const vendido = venta.producto && venta.producto.find(c => c.codigo === p.codigo);
       return !p.esServicio && vendido ? { ...p, stock: p.stock + vendido.cantidad } : p;
     }));
+
+
+    if (venta.producto && venta.producto.find(p => p.codigo === editando)) {
+      cancelarEdicion();
+    }
   }
   // ---- Clientes -----
   function agregarCliente() {
