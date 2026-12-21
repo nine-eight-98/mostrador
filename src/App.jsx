@@ -46,6 +46,7 @@ function App() {
   const [codigoEscaneado, setCodigoEscaneado] = useState("");
   const [busqueda, setBusqueda] = useState("")
   const [nombreCliente, setNombreCliente] = useState("")
+  const [telefonoCliente, setTelefonoCliente] = useState("")
   const [clienteFiado, setClienteFiado] = useState("")
 
   // Formulario para cargar productos nuevos
@@ -296,10 +297,12 @@ function App() {
       ...clientes,
       {
         id: Date.now().toString(),
-        nombre: nombreCliente.trim()
+        nombre: nombreCliente.trim(),
+        telefono: telefonoCliente.trim()
       },
     ])
     setNombreCliente("");
+    setTelefonoCliente("");
   }
 
   function buscarNombreCliente(id) {
@@ -345,6 +348,15 @@ function App() {
 
 
   }
+
+  function recordarDeuda(cliente) {
+    const deuda = calcularDeuda(cliente.id);
+    const mensaje = `Hola ${cliente.nombre}, te escribo porque debés un monto de: $${deuda} `;
+
+    const link = "https://wa.me/" + cliente.telefono + "?text=" + encodeURIComponent(mensaje);
+    window.open(link, "_blank");
+  }
+
 
   function anularPago(pago) {
     if (!confirm("¿Seguro que querés anular este pago?")) return;
@@ -524,13 +536,22 @@ function App() {
       <div className="seccion">
         <h2>Clientes</h2>
         <p>
+
           <input
             type="text"
             placeholder="Nombre del cliente"
             value={nombreCliente}
             onChange={e => setNombreCliente(e.target.value)}
           />{" "}
+
+          <input
+            type="tel"
+            placeholder="Teléfono del cliente"
+            value={telefonoCliente}
+            onChange={e => setTelefonoCliente(e.target.value)}
+          />{" "}
           <button onClick={agregarCliente}>Agregar cliente</button>
+
         </p>
         <ul>
           {clientes.map(c => (
@@ -545,7 +566,10 @@ function App() {
                 ))}
               </div>
               <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
-              <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button> 
+              {c.telefono && calcularDeuda(c.id) > 0 && (
+                <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
+              )}
+              <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
             </li>
           ))}
         </ul>
