@@ -325,15 +325,18 @@ function App() {
   }
 
   function registrarPago(id) {
-    const monto = prompt("¿Cuánto paga?");
+    const texto = prompt("¿Cuánto paga?");
+    if (texto === null) return;
 
-    if (monto === null || monto === "" || Number(monto) <= 0 || isNaN(Number(monto))) {
+    const monto = Number(texto.replace(/\./g, "").replace(",", "."));
+
+    if (isNaN(monto) || monto <= 0) {
+      alert("Ingresá un monto válido");
       return;
     }
 
-
-    if (Number(monto) > calcularDeuda(id)) {
-      alert("El monto es mayor a la deuda, debe pagar: $" + calcularDeuda(id))
+    if (monto > calcularDeuda(id)) {
+      alert("El monto es mayor a la deuda, debe pagar: $" + calcularDeuda(id));
       return;
     }
 
@@ -341,12 +344,10 @@ function App() {
       ...pagos,
       {
         clienteId: id,
-        monto: Number(monto),
+        monto: monto,
         fecha: new Date().toISOString()
       }
-    ])
-
-
+    ]);
   }
 
   function recordarDeuda(cliente) {
