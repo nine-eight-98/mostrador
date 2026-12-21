@@ -283,6 +283,13 @@ function App() {
 
   }
   function anularVenta(venta) {
+    const cliente = clientes.find(c => c.id === venta.clienteId);
+    if (cliente && calcularDeuda(cliente.id) < venta.total) {
+      alert(`${cliente.nombre} ya pagó parte de su deuda. Anulá primero el pago.`);
+      return;
+
+    }
+
     if (!confirm("¿Seguro que querés anular esta venta?")) return;
     setVentas(ventas.filter(v => v.fecha !== venta.fecha));
 
