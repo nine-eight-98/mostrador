@@ -298,7 +298,7 @@ function App() {
       {
         id: Date.now().toString(),
         nombre: nombreCliente.trim(),
-        telefono: telefonoCliente.trim()
+        telefono: telefonoCliente.replace(/\D/g, "")
       },
     ])
     setNombreCliente("");
@@ -351,7 +351,7 @@ function App() {
 
   function recordarDeuda(cliente) {
     const deuda = calcularDeuda(cliente.id);
-    const mensaje = `Hola ${cliente.nombre}, te escribo porque debés un monto de: $${deuda} `;
+    const mensaje = `Hola ${cliente.nombre}, te escribo porque debés un monto de: $${deuda}`;
 
     const link = "https://wa.me/" + cliente.telefono + "?text=" + encodeURIComponent(mensaje);
     window.open(link, "_blank");
@@ -372,6 +372,14 @@ function App() {
     setClientes(clientes.filter(c => c.id !== id));
   }
 
+  function editarTelefono(id) {
+    const cliente = clientes.find(c => c.id === id)
+    const numeronew = prompt("Ingresá el nuevo número del cliente", cliente.telefono || "")
+    if (numeronew === null) {
+      return;
+    }
+    setClientes(clientes.map(c => c.id === id ? { ...c, telefono: numeronew.replace(/\D/g, "") } : c))
+  }
 
 
   // --- Pantalla ---
@@ -557,7 +565,7 @@ function App() {
           {clientes.map(c => (
             <li key={c.id} className="venta fila-producto">
               <div className="producto-info">
-                {c.nombre} | debe ${calcularDeuda(c.id)}
+                {c.nombre}{c.telefono && ` | tel: ${c.telefono}`} | debe ${calcularDeuda(c.id)}
                 {pagos.filter(p => p.clienteId === c.id).map(p => (
                   <p key={p.fecha}>
                     Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
@@ -566,6 +574,7 @@ function App() {
                 ))}
               </div>
               <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
+              <button onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
               {c.telefono && calcularDeuda(c.id) > 0 && (
                 <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
               )}
