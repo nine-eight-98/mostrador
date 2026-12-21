@@ -59,6 +59,7 @@ function App() {
   const [editando, setEditando] = useState(null);
   const [errorCaja, setErrorCaja] = useState("")
   const [errorCobro, setErrorCobro] = useState("")
+  const [pantalla, setPantalla] = useState("caja")
   const campoEscanearRef = useRef(null)
 
   // --- Guardar productos en localStorage cada vez que cambian ---
@@ -403,6 +404,17 @@ function App() {
     <div className="app">
       <h1 className="titulo">Punto de venta</h1>
 
+      <nav className="menu">
+        <button onClick={() => setPantalla("caja")}>Caja</button>
+        <button onClick={() => setPantalla("productos")}>Productos</button>
+        <button onClick={() => setPantalla("clientes")}>Clientes</button>
+        <button onClick={() => setPantalla("historial")}>Historial</button>
+
+      </nav>
+
+
+
+
       {/* ===== CAJA ===== */}
       <div className="seccion">
         <p>
@@ -603,47 +615,50 @@ function App() {
       </div>
 
       {/* ===== HISTORIAL ===== */}
-      <div className="seccion">
-        <h2>Historial de Ventas</h2>
-        <div className="resumen-totales">
-          <div className="tarjeta-total">
-            <span className="tarjeta-titulo">Total del día</span>
-            <span className="tarjeta-numero">${totalDelDia}</span>
+      {pantalla === "historial" && (
+        <div className="seccion">
+          <h2>Historial de Ventas</h2>
+          <div className="resumen-totales">
+            <div className="tarjeta-total">
+              <span className="tarjeta-titulo">Total del día</span>
+              <span className="tarjeta-numero">${totalDelDia}</span>
+            </div>
+            <div className="tarjeta-total">
+              <span className="tarjeta-titulo">Total efectivo</span>
+              <span className="tarjeta-numero">${totalEfectivo}</span>
+            </div>
+            <div className="tarjeta-total">
+              <span className="tarjeta-titulo">Total transferencia</span>
+              <span className="tarjeta-numero">${totalTransferencia}</span>
+            </div>
+            <div className="tarjeta-total">
+              <span className="tarjeta-titulo">Total fiado</span>
+              <span className="tarjeta-numero">${totalFiado}</span>
+            </div>
+            <div className="tarjeta-total">
+              <span className="tarjeta-titulo">Cobro de fiado</span>
+              <span className="tarjeta-numero">${cobrosFiadoHoy}</span>
+            </div>
           </div>
-          <div className="tarjeta-total">
-            <span className="tarjeta-titulo">Total efectivo</span>
-            <span className="tarjeta-numero">${totalEfectivo}</span>
-          </div>
-          <div className="tarjeta-total">
-            <span className="tarjeta-titulo">Total transferencia</span>
-            <span className="tarjeta-numero">${totalTransferencia}</span>
-          </div>
-          <div className="tarjeta-total">
-            <span className="tarjeta-titulo">Total fiado</span>
-            <span className="tarjeta-numero">${totalFiado}</span>
-          </div>
-          <div className="tarjeta-total">
-            <span className="tarjeta-titulo">Cobro de fiado</span>
-            <span className="tarjeta-numero">${cobrosFiadoHoy}</span>
-          </div>
+
+          <ul>
+            {[...ventas].reverse().map(v => (
+              <li key={v.fecha} className="venta fila-producto">
+                <div className="producto-info">
+                  ${v.total} | {v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
+                  <p>
+                    {v.producto && v.producto.map(p => (
+                      <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+                    ))}
+                  </p>
+                </div>
+                <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul>
-          {[...ventas].reverse().map(v => (
-            <li key={v.fecha} className="venta fila-producto">
-              <div className="producto-info">
-                ${v.total} | {v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
-                <p>
-                  {v.producto && v.producto.map(p => (
-                    <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
-                  ))}
-                </p>
-              </div>
-              <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+      )}
+    </div >
   );
 }
 
