@@ -275,7 +275,10 @@ function App() {
     setPagaCon("");
     setErrorCobro("")
     setMedioPago("efectivo");
-    setClienteFiado("")
+    setClienteFiado("");
+    if (carrito.find(p => p.codigo === editando)) {
+      cancelarEdicion("");
+    }
     campoEscanearRef.current.focus();
 
   }
