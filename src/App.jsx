@@ -196,9 +196,9 @@ function App() {
   }
 
   function agregarPorCodigo() {
-    const codigo = codigoEscaneado.trim();
+    const codigo = codigoEscaneado.replace(/\s/g, "");
     setCodigoEscaneado("");
-    const producto = productos.find(p => p.codigo === codigo);
+    const producto = productos.find(p => p.codigo.replace(/\s/g, "") === codigo);
 
 
     if (!producto) {
