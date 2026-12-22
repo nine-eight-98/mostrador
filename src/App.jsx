@@ -92,7 +92,7 @@ function App() {
     }
 
 
-    const repetido = productos.find(p => p.codigo === codigoBarras.trim() && p.codigo !== editando);
+    const repetido = productos.find(p => p.codigo.replace(/\s/g, "") === codigoBarras.replace(/\s/g, "") && p.codigo !== editando);
 
     if (repetido) {
       setError("Este codigo ya existe");
