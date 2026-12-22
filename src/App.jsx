@@ -95,7 +95,7 @@ function App() {
     const repetido = productos.find(p => p.codigo.replace(/\s/g, "") === codigoBarras.replace(/\s/g, "") && p.codigo !== editando);
 
     if (repetido) {
-      setError("Este codigo ya existe");
+      setError("Este código ya existe");
       return;
     }
 
@@ -592,13 +592,14 @@ function App() {
         )}
 
         {/* ===== CARGAR PRODUCTO ===== */}
+
         {pantalla === "productos" && (
 
 
           <div className="seccion formulario">
-            <h2>Cargar producto</h2>
+            <h2>{editando ? "Editar producto" : "Cargar Producto"}</h2>
             <p>
-              <span className="etiqueta">Codigo:</span>
+              <span className="etiqueta">Código:</span>
               <input type="text" value={codigoBarras} onChange={e => setCodigoBarras(e.target.value)} />
             </p>
             <p>
