@@ -402,280 +402,302 @@ function App() {
   // --- Pantalla ---
   return (
     <div className="app">
-      <h1 className="titulo">Punto de venta</h1>
-
       <nav className="menu">
-        <button onClick={() => setPantalla("caja")}>Caja</button>
-        <button onClick={() => setPantalla("productos")}>Productos</button>
-        <button onClick={() => setPantalla("clientes")}>Clientes</button>
-        <button onClick={() => setPantalla("historial")}>Historial</button>
+        <h1 className="titulo">Punto de venta</h1>
+        <button
+          className={pantalla === "caja" ? "activo" : ""}
+          onClick={() => setPantalla("caja")}
+        >
+          Caja
+        </button>
+        <button
+          className={pantalla === "productos" ? "activo" : ""}
+          onClick={() => setPantalla("productos")}
+        >
+          Productos
+        </button>
+        <button
+          className={pantalla === "clientes" ? "activo" : ""}
+          onClick={() => setPantalla("clientes")}
+        >
+          Clientes
+        </button>
+        <button
+          className={pantalla === "historial" ? "activo" : ""}
+          onClick={() => setPantalla("historial")}
+        >
+          Historial
+        </button>
 
       </nav>
 
+      <main className="contenido">
+
+        {/* ===== CAJA ===== */}
+        {pantalla === "caja" && (
 
 
-
-      {/* ===== CAJA ===== */}
-      {pantalla === "caja" && (
-
-      
-      <div className="seccion">
-        <p>
-          Escanear código:{" "}
-          <input
-            type="text"
-            autoFocus
-            ref={campoEscanearRef}
-            value={codigoEscaneado}
-            onChange={e => setCodigoEscaneado(e.target.value)}
-            onKeyDown={e => {
-              if (e.key === "Enter") agregarPorCodigo();
-            }}
-          />
-        </p>
-        {errorCaja !== "" && <p className="error">{errorCaja}</p>}
-
-        <h2>Carrito</h2>
-        {carrito.length === 0 && <p className="carrito-vacio">El carrito tiene 0 elementos</p>}
-        <ul>
-          {carrito.map(p => (
-            <li key={p.codigo} className="fila-producto">
-              <span className="producto-info">
-                {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
-              </span>
-              <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
-              <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="total">Total: ${total}</h2>
-        <p>
-          Medio de pago:{" "}
-          <label>
-            <input
-              type="radio"
-              checked={medioPago === "efectivo"}
-              onChange={() => setMedioPago("efectivo")}
-            />
-            Efectivo
-          </label>
-          <label>
-            <input
-              type="radio"
-              checked={medioPago === "transferencia"}
-              onChange={() => setMedioPago("transferencia")}
-            />
-            Transferencia
-          </label>
-          <label>
-            <input
-              type="radio"
-              checked={medioPago === "fiado"}
-              onChange={() => setMedioPago("fiado")}
-            />
-            Fiado
-          </label>
-        </p>
-
-        {medioPago === "efectivo" && (
-          <>
+          <div className="seccion">
             <p>
-              Paga con: ${" "}
-              <input type="number" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+              Escanear código:{" "}
+              <input
+                type="text"
+                autoFocus
+                ref={campoEscanearRef}
+                value={codigoEscaneado}
+                onChange={e => setCodigoEscaneado(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === "Enter") agregarPorCodigo();
+                }}
+              />
             </p>
-            {pagaCon !== "" && (
-              vuelto >= 0
-                ? <h2 className="vuelto">Tu vuelto es de: ${vuelto}</h2>
-                : <p className="falta-dinero">Falta dinero</p>
-            )}
-          </>
-        )}
+            {errorCaja !== "" && <p className="error">{errorCaja}</p>}
 
-        {medioPago === "fiado" && (
-          <p>
-            Cliente:{" "}
-            <select value={clienteFiado} onChange={e => setClienteFiado(e.target.value)}>
-              <option value="">-- Elegí un cliente --</option>
-              {clientes.map(c => (
-                <option key={c.id} value={c.id}>{c.nombre}</option>
+            <h2>Carrito</h2>
+            {carrito.length === 0 && <p className="carrito-vacio">El carrito tiene 0 elementos</p>}
+            <ul>
+              {carrito.map(p => (
+                <li key={p.codigo} className="fila-producto">
+                  <span className="producto-info">
+                    {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+                  </span>
+                  <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
+                  <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
+                </li>
               ))}
-            </select>
-          </p>
-        )}
+            </ul>
 
-        <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
-        {errorCobro !== "" && <p className="error">{errorCobro}</p>}
-      </div>
-      )}  
+            <h2 className="total">Total: ${total}</h2>
+            <p>
+              Medio de pago:{" "}
+              <label>
+                <input
+                  type="radio"
+                  checked={medioPago === "efectivo"}
+                  onChange={() => setMedioPago("efectivo")}
+                />
+                Efectivo
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  checked={medioPago === "transferencia"}
+                  onChange={() => setMedioPago("transferencia")}
+                />
+                Transferencia
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  checked={medioPago === "fiado"}
+                  onChange={() => setMedioPago("fiado")}
+                />
+                Fiado
+              </label>
+            </p>
 
-      {/* ===== PRODUCTOS ===== */}
-      {(pantalla === "caja" || pantalla === "productos") && (
-
-      
-      <div className="seccion">
-        <div className="encabezado-seccion">
-          <h2>Productos</h2>
-          <input
-            placeholder="Buscar producto..."
-            type="text"
-            value={busqueda}
-            onChange={e => setBusqueda(e.target.value)}
-          />
-        </div>
-        <ul className="lista-productos">
-          {productos
-            .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
-            .map(p => (
-              <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto"}>
-                <span className="producto-info">
-                  [{p.codigo}] {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
-                </span>
-                <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
-                <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
-                <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
-              </li>
-            ))}
-        </ul>
-      </div>
-      )}
-
-      {/* ===== CARGAR PRODUCTO ===== */}
-      {pantalla === "productos" && (
-
-      
-      <div className="seccion formulario">
-        <h2>Cargar producto</h2>
-        <p>
-          <span className="etiqueta">Codigo:</span>
-          <input type="text" value={codigoBarras} onChange={e => setCodigoBarras(e.target.value)} />
-        </p>
-        <p>
-          <span className="etiqueta">Nombre:</span>
-          <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} />
-        </p>
-        <p>
-          <span className="etiqueta">Precio:</span>
-          <input type="number" value={precio} onChange={e => setPrecio(e.target.value)} />
-        </p>
-        <p>
-          <span className="etiqueta">Stock:</span>
-          <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
-          <label>
-            <input
-              type="checkbox"
-              checked={esServicio}
-              onChange={e => setEsServicio(e.target.checked)}
-            />
-            Es un servicio (sin stock)
-          </label>
-        </p>
-        <button onClick={cargarProducto}>
-          {editando !== null ? "Guardar cambios" : "Cargar producto"}
-        </button>
-        {editando !== null && (
-          <button onClick={cancelarEdicion}>Cancelar</button>
-        )}
-        {error !== "" && <p className="error">{error}</p>}
-      </div>
-      )} 
-
-      {/* ===== CLIENTES ===== */}
-      {pantalla === "clientes" && (
-        <div className="seccion">
-          <h2>Clientes</h2>
-          <p>
-
-            <input
-              type="text"
-              placeholder="Nombre del cliente"
-              value={nombreCliente}
-              onChange={e => setNombreCliente(e.target.value)}
-            />{" "}
-
-            <input
-              type="tel"
-              placeholder="Teléfono del cliente"
-              value={telefonoCliente}
-              onChange={e => setTelefonoCliente(e.target.value)}
-            />{" "}
-            <button onClick={agregarCliente}>Agregar cliente</button>
-
-          </p>
-          <ul>
-            {clientes.map(c => (
-              <li key={c.id} className="venta fila-producto">
-                <div className="producto-info">
-                  {c.nombre}{c.telefono && ` | tel: ${c.telefono}`} | debe ${calcularDeuda(c.id)}
-                  {pagos.filter(p => p.clienteId === c.id).map(p => (
-                    <p key={p.fecha}>
-                      Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
-                      <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
-                    </p>
-                  ))}
-                </div>
-                <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
-                <button onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
-                {c.telefono && calcularDeuda(c.id) > 0 && (
-                  <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
+            {medioPago === "efectivo" && (
+              <>
+                <p>
+                  Paga con: ${" "}
+                  <input type="number" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+                </p>
+                {pagaCon !== "" && (
+                  vuelto >= 0
+                    ? <h2 className="vuelto">Tu vuelto es de: ${vuelto}</h2>
+                    : <p className="falta-dinero">Falta dinero</p>
                 )}
-                <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
-              </li>
+              </>
+            )}
 
-            ))}
+            {medioPago === "fiado" && (
+              <p>
+                Cliente:{" "}
+                <select value={clienteFiado} onChange={e => setClienteFiado(e.target.value)}>
+                  <option value="">-- Elegí un cliente --</option>
+                  {clientes.map(c => (
+                    <option key={c.id} value={c.id}>{c.nombre}</option>
+                  ))}
+                </select>
+              </p>
+            )}
 
-          </ul>
-
-
-        </div>
-      )}
-
-      {/* ===== HISTORIAL ===== */}
-      {pantalla === "historial" && (
-        <div className="seccion">
-          <h2>Historial de Ventas</h2>
-          <div className="resumen-totales">
-            <div className="tarjeta-total">
-              <span className="tarjeta-titulo">Total del día</span>
-              <span className="tarjeta-numero">${totalDelDia}</span>
-            </div>
-            <div className="tarjeta-total">
-              <span className="tarjeta-titulo">Total efectivo</span>
-              <span className="tarjeta-numero">${totalEfectivo}</span>
-            </div>
-            <div className="tarjeta-total">
-              <span className="tarjeta-titulo">Total transferencia</span>
-              <span className="tarjeta-numero">${totalTransferencia}</span>
-            </div>
-            <div className="tarjeta-total">
-              <span className="tarjeta-titulo">Total fiado</span>
-              <span className="tarjeta-numero">${totalFiado}</span>
-            </div>
-            <div className="tarjeta-total">
-              <span className="tarjeta-titulo">Cobro de fiado</span>
-              <span className="tarjeta-numero">${cobrosFiadoHoy}</span>
-            </div>
+            <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
+            {errorCobro !== "" && <p className="error">{errorCobro}</p>}
           </div>
+        )}
 
-          <ul>
-            {[...ventas].reverse().map(v => (
-              <li key={v.fecha} className="venta fila-producto">
-                <div className="producto-info">
-                  ${v.total} | {v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
-                  <p>
-                    {v.producto && v.producto.map(p => (
-                      <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+        {/* ===== PRODUCTOS ===== */}
+        {(pantalla === "caja" || pantalla === "productos") && (
+
+
+          <div className="seccion">
+            <div className="encabezado-seccion">
+              <h2>Productos</h2>
+              <input
+                placeholder="Buscar producto..."
+                type="text"
+                value={busqueda}
+                onChange={e => setBusqueda(e.target.value)}
+              />
+            </div>
+            <ul className="lista-productos">
+              {productos
+                .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
+                .map(p => (
+                  <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto"}>
+                    <span className="producto-info">
+                      [{p.codigo}] {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
+                    </span>
+                    <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
+                    <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
+                    <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        )}
+
+        {/* ===== CARGAR PRODUCTO ===== */}
+        {pantalla === "productos" && (
+
+
+          <div className="seccion formulario">
+            <h2>Cargar producto</h2>
+            <p>
+              <span className="etiqueta">Codigo:</span>
+              <input type="text" value={codigoBarras} onChange={e => setCodigoBarras(e.target.value)} />
+            </p>
+            <p>
+              <span className="etiqueta">Nombre:</span>
+              <input type="text" value={nombre} onChange={e => setNombre(e.target.value)} />
+            </p>
+            <p>
+              <span className="etiqueta">Precio:</span>
+              <input type="number" value={precio} onChange={e => setPrecio(e.target.value)} />
+            </p>
+            <p>
+              <span className="etiqueta">Stock:</span>
+              <input type="number" value={stock} onChange={e => setStock(e.target.value)} />
+              <label>
+                <input
+                  type="checkbox"
+                  checked={esServicio}
+                  onChange={e => setEsServicio(e.target.checked)}
+                />
+                Es un servicio (sin stock)
+              </label>
+            </p>
+            <button onClick={cargarProducto}>
+              {editando !== null ? "Guardar cambios" : "Cargar producto"}
+            </button>
+            {editando !== null && (
+              <button onClick={cancelarEdicion}>Cancelar</button>
+            )}
+            {error !== "" && <p className="error">{error}</p>}
+          </div>
+        )}
+
+        {/* ===== CLIENTES ===== */}
+        {pantalla === "clientes" && (
+          <div className="seccion">
+            <h2>Clientes</h2>
+            <p>
+
+              <input
+                type="text"
+                placeholder="Nombre del cliente"
+                value={nombreCliente}
+                onChange={e => setNombreCliente(e.target.value)}
+              />{" "}
+
+              <input
+                type="tel"
+                placeholder="Teléfono del cliente"
+                value={telefonoCliente}
+                onChange={e => setTelefonoCliente(e.target.value)}
+              />{" "}
+              <button onClick={agregarCliente}>Agregar cliente</button>
+
+            </p>
+            <ul>
+              {clientes.map(c => (
+                <li key={c.id} className="venta fila-producto">
+                  <div className="producto-info">
+                    {c.nombre}{c.telefono && ` | tel: ${c.telefono}`} | debe ${calcularDeuda(c.id)}
+                    {pagos.filter(p => p.clienteId === c.id).map(p => (
+                      <p key={p.fecha}>
+                        Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
+                        <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
+                      </p>
                     ))}
-                  </p>
-                </div>
-                <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+                  </div>
+                  <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
+                  <button onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
+                  {c.telefono && calcularDeuda(c.id) > 0 && (
+                    <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
+                  )}
+                  <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
+                </li>
+
+              ))}
+
+            </ul>
+
+
+          </div>
+        )}
+
+        {/* ===== HISTORIAL ===== */}
+        {pantalla === "historial" && (
+          <div className="seccion">
+            <h2>Historial de Ventas</h2>
+            <div className="resumen-totales">
+              <div className="tarjeta-total">
+                <span className="tarjeta-titulo">Total del día</span>
+                <span className="tarjeta-numero">${totalDelDia}</span>
+              </div>
+              <div className="tarjeta-total">
+                <span className="tarjeta-titulo">Total efectivo</span>
+                <span className="tarjeta-numero">${totalEfectivo}</span>
+              </div>
+              <div className="tarjeta-total">
+                <span className="tarjeta-titulo">Total transferencia</span>
+                <span className="tarjeta-numero">${totalTransferencia}</span>
+              </div>
+              <div className="tarjeta-total">
+                <span className="tarjeta-titulo">Total fiado</span>
+                <span className="tarjeta-numero">${totalFiado}</span>
+              </div>
+              <div className="tarjeta-total">
+                <span className="tarjeta-titulo">Cobro de fiado</span>
+                <span className="tarjeta-numero">${cobrosFiadoHoy}</span>
+              </div>
+            </div>
+
+            <ul>
+              {[...ventas].reverse().map(v => (
+                <li key={v.fecha} className="venta fila-producto">
+                  <div className="producto-info">
+                    ${v.total} | {v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
+                    <p>
+                      {v.producto && v.producto.map(p => (
+                        <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+                      ))}
+                    </p>
+                  </div>
+                  <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </main>
     </div >
+
   );
+
 }
+
 
 export default App; 

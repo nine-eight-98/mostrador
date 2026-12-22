@@ -1,26 +1,51 @@
 :root {
-  --color-principal: #2563eb;
-  --color-principal-oscuro: #1d4ed8;
+  --color-principal: #1e2f6f;
+  --color-principal-oscuro: #16245a;
   --color-peligro: #dc2626;
   --color-peligro-oscuro: #b91c1c;
+  --color-texto: #1b2340;
+  --color-fondo: #f1f3f9;
+  --color-cobrar: #0b41cd;
 }
 
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
-  color: #222;
+  background-color: var(--color-fondo);   /* antes #f4f4f4 */
+  color: var(--color-texto);
   margin: 0;
-  padding: 20px;
+  padding: 0px;
 }
 
 .app {
-  max-width: 900px;
-  margin: 0 auto;
+  display: flex;            /* pone las dos columnas lado a lado */
+  min-height: 100vh;
   background-color: white;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;     /* los botones, uno abajo del otro */
+  gap: 6px;
+  width: 190px;
+  padding: 28px 16px;
+  background-color: var(--color-principal-oscuro);   /* el azul oscuro */
+}
+
+.menu button {
+  text-align: left;
+  padding: 12px;
+}
+
+.activo,
+.activo:hover {
+  background-color: var(--color-fondo);   /* blanco */
+  color: var(--color-principal);              /* el azul principal, con su variable */
+}
+
+.contenido {
+  flex: 1;               /* ocupa todo el espacio que sobra */
+  padding: 28px 32px;
 }
 
 .seccion {
@@ -123,6 +148,7 @@ label {
 }
 
 .btn-cobrar {
+  background-color: var(--color-cobrar);
   width: 100%;
   padding: 14px;
   font-size: 20px;
@@ -194,10 +220,9 @@ label {
 }
 
 .titulo {
-  color: var(--color-principal);
-  text-align: center;
-  border-bottom: 1px solid var(--color-principal);
-  padding-bottom: 8px; 
+  color: white;
+  font-size: 20px;
+  margin: 0 0 24px;
 }
 
 .tarjeta-total {
