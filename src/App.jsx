@@ -416,6 +416,9 @@ function App() {
 
 
       {/* ===== CAJA ===== */}
+      {pantalla === "caja" && (
+
+      
       <div className="seccion">
         <p>
           Escanear código:{" "}
@@ -504,8 +507,12 @@ function App() {
         <button className="btn-cobrar" onClick={cobrar}>Cobrar</button>
         {errorCobro !== "" && <p className="error">{errorCobro}</p>}
       </div>
+      )}  
 
       {/* ===== PRODUCTOS ===== */}
+      {(pantalla === "caja" || pantalla === "productos") && (
+
+      
       <div className="seccion">
         <div className="encabezado-seccion">
           <h2>Productos</h2>
@@ -531,6 +538,7 @@ function App() {
             ))}
         </ul>
       </div>
+      )}
 
       {/* ===== CARGAR PRODUCTO ===== */}
       {pantalla === "productos" && (
