@@ -547,18 +547,22 @@ function App() {
               <table className="tabla">
                 <thead>
                   <tr>
+                    {pantalla === "productos" && <th>Código</th>}                    
                     <th>Producto</th>
                     <th>Precio</th>
                     <th>Stock</th>
                     <th></th>
                   </tr>
+                   
                 </thead>
+                
                 <tbody>
                   {productos
                     .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
                     .map(p => (
 
                       <tr key={p.codigo} className={p.esServicio ? "fila-servicio" : ""}>
+                        {pantalla === "productos" && <td className="codigo">{p.codigo}</td>}
                         <td>{p.nombre}</td>
                         <td>${p.precio}</td>
                         <td>

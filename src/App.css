@@ -113,6 +113,11 @@ li {
   background-color: #eaf1fe;
 }
 
+.codigo {
+  color: #59627e;
+  font-size: 14px;
+}
+
 .producto-info {
   flex: 1;
 }
