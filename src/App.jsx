@@ -557,13 +557,17 @@ function App() {
                     .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
                     .map(p => (
 
-                      <tr key={p.codigo}>
+                      <tr key={p.codigo} className={p.esServicio ? "fila-servicio" : ""}>
                         <td>{p.nombre}</td>
                         <td>${p.precio}</td>
-                        <td>{p.esServicio ? "Servicio" : p.stock}</td>
+                        <td>
+                          <span className={!p.esServicio && p.stock <= 3 ? "stock-bajo" : ""}>
+                            {p.esServicio ? "Servicio" : p.stock}
+                          </span>
+                        </td>
                         <td>
                           {pantalla === "caja" && (
-                            <button onClick={() => agregarAlCarrito(p)}>Agregar</button> 
+                            <button onClick={() => agregarAlCarrito(p)}>Agregar</button>
                           )}
                           {pantalla === "productos" && (
                             <>

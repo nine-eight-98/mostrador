@@ -109,6 +109,10 @@ li {
   gap: 8px;
 }
 
+.fila-servicio {
+  background-color: #eaf1fe;
+}
+
 .producto-info {
   flex: 1;
 }
@@ -175,7 +179,11 @@ label {
 
 
 .stock-bajo {
-  color: var(--color-peligro);
+  background-color: #ffe9cc;
+  color: #a34400;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-weight: bold;
 }
 
 .lista-productos {
