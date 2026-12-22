@@ -146,6 +146,24 @@ label {
   font-size: 28px;
 }
 
+.medios-pago {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;   /* la del medio, más ancha */
+  gap: 6px;
+}
+
+.medios-pago button {
+  background-color: white;
+  color: var(--color-texto);
+  border: 1px solid #8790ab;
+  padding: 12px 0;
+}
+
+.medios-pago .elegido {
+  background-color: var(--color-principal);   /* el azul principal */
+  color: var(--color-fondo);
+}
+
 .venta {
   padding: 10px 0;
   border-bottom: 1px solid #eee;

@@ -469,33 +469,29 @@ function App() {
             </ul>
 
             <h2 className="total">Total: ${total}</h2>
-            <p>
-              Medio de pago:{" "}
-              <label>
-                <input
-                  type="radio"
-                  checked={medioPago === "efectivo"}
-                  onChange={() => setMedioPago("efectivo")}
-                />
+
+            <div className="medios-pago">
+              <button
+                className={medioPago === "efectivo" ? "elegido" : ""}
+                onClick={() => setMedioPago("efectivo")}
+              >
                 Efectivo
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  checked={medioPago === "transferencia"}
-                  onChange={() => setMedioPago("transferencia")}
-                />
+              </button>
+              <button
+                className={medioPago === "transferencia" ? "elegido" : ""}
+                onClick={() => setMedioPago("transferencia")}
+              >
                 Transferencia
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  checked={medioPago === "fiado"}
-                  onChange={() => setMedioPago("fiado")}
-                />
+              </button>
+
+              <button
+                className={medioPago === "fiado" ? "elegido" : ""}
+                onClick={() => setMedioPago("fiado")}
+              >
                 Fiado
-              </label>
-            </p>
+              </button>
+            </div>
+
 
             {medioPago === "efectivo" && (
               <>
