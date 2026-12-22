@@ -468,8 +468,10 @@ function App() {
               ))}
             </ul>
 
-            <h2 className="total">Total: ${total}</h2>
-
+            <h2 className="total">
+              <span>Total</span>
+              <span className="total-numero">${total}</span>
+            </h2>
             <div className="medios-pago">
               <button
                 className={medioPago === "efectivo" ? "elegido" : ""}
@@ -501,7 +503,10 @@ function App() {
                 </p>
                 {pagaCon !== "" && (
                   vuelto >= 0
-                    ? <h2 className="vuelto">Tu vuelto es de: ${vuelto}</h2>
+                    ? <h2 className="vuelto">
+                      <span>Tu vuelto es: </span>
+                      <span> ${vuelto}</span>
+                      </h2>
                     : <p className="falta-dinero">Falta dinero</p>
                 )}
               </>
