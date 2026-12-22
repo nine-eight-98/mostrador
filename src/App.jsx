@@ -533,6 +533,9 @@ function App() {
       </div>
 
       {/* ===== CARGAR PRODUCTO ===== */}
+      {pantalla === "productos" && (
+
+      
       <div className="seccion formulario">
         <h2>Cargar producto</h2>
         <p>
@@ -567,52 +570,57 @@ function App() {
         )}
         {error !== "" && <p className="error">{error}</p>}
       </div>
+      )} 
 
       {/* ===== CLIENTES ===== */}
-      <div className="seccion">
-        <h2>Clientes</h2>
-        <p>
+      {pantalla === "clientes" && (
+        <div className="seccion">
+          <h2>Clientes</h2>
+          <p>
 
-          <input
-            type="text"
-            placeholder="Nombre del cliente"
-            value={nombreCliente}
-            onChange={e => setNombreCliente(e.target.value)}
-          />{" "}
+            <input
+              type="text"
+              placeholder="Nombre del cliente"
+              value={nombreCliente}
+              onChange={e => setNombreCliente(e.target.value)}
+            />{" "}
 
-          <input
-            type="tel"
-            placeholder="Teléfono del cliente"
-            value={telefonoCliente}
-            onChange={e => setTelefonoCliente(e.target.value)}
-          />{" "}
-          <button onClick={agregarCliente}>Agregar cliente</button>
+            <input
+              type="tel"
+              placeholder="Teléfono del cliente"
+              value={telefonoCliente}
+              onChange={e => setTelefonoCliente(e.target.value)}
+            />{" "}
+            <button onClick={agregarCliente}>Agregar cliente</button>
 
-        </p>
-        <ul>
-          {clientes.map(c => (
-            <li key={c.id} className="venta fila-producto">
-              <div className="producto-info">
-                {c.nombre}{c.telefono && ` | tel: ${c.telefono}`} | debe ${calcularDeuda(c.id)}
-                {pagos.filter(p => p.clienteId === c.id).map(p => (
-                  <p key={p.fecha}>
-                    Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
-                    <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
-                  </p>
-                ))}
-              </div>
-              <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
-              <button onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
-              {c.telefono && calcularDeuda(c.id) > 0 && (
-                <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
-              )}
-              <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
-            </li>
-          ))}
-        </ul>
+          </p>
+          <ul>
+            {clientes.map(c => (
+              <li key={c.id} className="venta fila-producto">
+                <div className="producto-info">
+                  {c.nombre}{c.telefono && ` | tel: ${c.telefono}`} | debe ${calcularDeuda(c.id)}
+                  {pagos.filter(p => p.clienteId === c.id).map(p => (
+                    <p key={p.fecha}>
+                      Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
+                      <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
+                    </p>
+                  ))}
+                </div>
+                <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
+                <button onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
+                {c.telefono && calcularDeuda(c.id) > 0 && (
+                  <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
+                )}
+                <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
+              </li>
+
+            ))}
+
+          </ul>
 
 
-      </div>
+        </div>
+      )}
 
       {/* ===== HISTORIAL ===== */}
       {pantalla === "historial" && (
