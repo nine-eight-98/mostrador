@@ -402,6 +402,7 @@ function App() {
   // --- Pantalla ---
   return (
     <div className="app">
+
       <nav className="menu">
         <h1 className="titulo">Punto de venta</h1>
         <button
@@ -431,13 +432,13 @@ function App() {
 
       </nav>
 
-      <main className="contenido">
+      <main className={pantalla === "caja" ? "contenido dos-columnas" : "contenido"}>
+
 
         {/* ===== CAJA ===== */}
         {pantalla === "caja" && (
 
-
-          <div className="seccion">
+          <div className="seccion panel-caja">
             <p>
               Escanear código:{" "}
               <input
@@ -531,7 +532,7 @@ function App() {
         {(pantalla === "caja" || pantalla === "productos") && (
 
 
-          <div className="seccion">
+          <div className="seccion panel-productos">
             <div className="encabezado-seccion">
               <h2>Productos</h2>
               <input

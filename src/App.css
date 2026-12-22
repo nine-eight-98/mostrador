@@ -11,7 +11,7 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: var(--color-fondo);   /* antes #f4f4f4 */
+  background-color: var(--color-fondo);   
   color: var(--color-texto);
   margin: 0;
   padding: 0px;
@@ -29,7 +29,7 @@ body {
   gap: 6px;
   width: 190px;
   padding: 28px 16px;
-  background-color: var(--color-principal-oscuro);   /* el azul oscuro */
+  background-color: var(--color-principal);   
 }
 
 .menu button {
@@ -39,13 +39,29 @@ body {
 
 .activo,
 .activo:hover {
-  background-color: var(--color-fondo);   /* blanco */
-  color: var(--color-principal);              /* el azul principal, con su variable */
+  background-color: var(--color-fondo);   
+  color: var(--color-principal);              
 }
 
 .contenido {
   flex: 1;               /* ocupa todo el espacio que sobra */
   padding: 28px 32px;
+}
+
+.dos-columnas {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;   /* cada columna con su propia altura */
+  gap: 24px;
+}
+
+.panel-caja {
+  width: 350px;
+  flex-shrink: 0;            /* que no se achique */
+}
+
+.panel-productos {
+  flex: 1;               
 }
 
 .seccion {
