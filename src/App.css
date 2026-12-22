@@ -184,6 +184,23 @@ label {
   padding-right: 8px;
 }
 
+.tabla {
+  width: 100%;
+  border-collapse: collapse;   /* une los bordes de las celdas */
+}
+
+.tabla th,
+.tabla td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #e3e7f0;
+  text-align: left;
+}
+
+.tabla td:last-child {
+  white-space: nowrap;         /* los botones en un solo renglón */
+  text-align: right;
+}
+
 .formulario p {
   display: flex;
   align-items: center;

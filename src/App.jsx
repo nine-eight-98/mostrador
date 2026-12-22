@@ -542,20 +542,43 @@ function App() {
                 onChange={e => setBusqueda(e.target.value)}
               />
             </div>
-            <ul className="lista-productos">
-              {productos
-                .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
-                .map(p => (
-                  <li key={p.codigo} className={!p.esServicio && p.stock <= 3 ? "fila-producto stock-bajo" : "fila-producto"}>
-                    <span className="producto-info">
-                      [{p.codigo}] {p.nombre} - ${p.precio} {p.esServicio ? "(servicio)" : `(quedan: ${p.stock})`}{" "}
-                    </span>
-                    <button onClick={() => agregarAlCarrito(p)}>Agregar</button>{" "}
-                    <button onClick={() => empezarEdicion(p)}>Editar</button>{" "}
-                    <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
-                  </li>
-                ))}
-            </ul>
+            <div className="lista-productos">
+              <table className="tabla">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {productos
+                    .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
+                    .map(p => (
+
+                      <tr key={p.codigo}>
+                        <td>{p.nombre}</td>
+                        <td>${p.precio}</td>
+                        <td>{p.esServicio ? "Servicio" : p.stock}</td>
+                        <td>
+                          {pantalla === "caja" && (
+                            <button onClick={() => agregarAlCarrito(p)}>Agregar</button> 
+                          )}
+                          {pantalla === "productos" && (
+                            <>
+                              <button onClick={() => empezarEdicion(p)}>Editar</button> {" "}
+
+                              <button className="btn-borrar" onClick={() => borrarProducto(p.codigo)}>Borrar</button>
+                            </>
+                          )}
+                        </td>
+
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
