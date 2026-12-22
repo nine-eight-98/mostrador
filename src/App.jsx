@@ -163,7 +163,7 @@ function App() {
     setStock(producto.stock);
     setCodigoBarras(producto.codigo)
     setEsServicio(producto.esServicio === true);
-
+    setPantalla("productos")
   }
 
 
