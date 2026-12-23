@@ -506,7 +506,7 @@ function App() {
                     ? <h2 className="vuelto">
                       <span>Tu vuelto es: </span>
                       <span> ${vuelto}</span>
-                      </h2>
+                    </h2>
                     : <p className="falta-dinero">Falta dinero</p>
                 )}
               </>
@@ -547,15 +547,15 @@ function App() {
               <table className="tabla">
                 <thead>
                   <tr>
-                    {pantalla === "productos" && <th>Código</th>}                    
+                    {pantalla === "productos" && <th>Código</th>}
                     <th>Producto</th>
                     <th>Precio</th>
                     <th>Stock</th>
                     <th></th>
                   </tr>
-                   
+
                 </thead>
-                
+
                 <tbody>
                   {productos
                     .filter(p => p.nombre.toLowerCase().includes(busqueda.toLowerCase()))
@@ -687,7 +687,7 @@ function App() {
           <div className="seccion">
             <h2>Historial de Ventas</h2>
             <div className="resumen-totales">
-              <div className="tarjeta-total">
+              <div className="tarjeta-total destacada">
                 <span className="tarjeta-titulo">Total del día</span>
                 <span className="tarjeta-numero">${totalDelDia}</span>
               </div>
@@ -710,20 +710,40 @@ function App() {
             </div>
 
             <ul>
-              {[...ventas].reverse().map(v => (
-                <li key={v.fecha} className="venta fila-producto">
-                  <div className="producto-info">
-                    ${v.total} | {v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`} | {new Date(v.fecha).toLocaleString("es-AR", { hour12: false })}
-                    <p>
-                      {v.producto && v.producto.map(p => (
+              <table className="tabla">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Productos</th>
+                    <th>Medio de pago</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...ventas].reverse().map(v => (
+                    <tr key={v.fecha}>
+                      <td>{new Date(v.fecha).toLocaleString("es-AR", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: false
+                      })}</td>
+                      <td>{v.producto && v.producto.map(p => (
                         <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
-                      ))}
-                    </p>
-                  </div>
-                  <button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
-                </li>
-              ))}
+                      ))}</td>
+                      <td>{v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`}</td>
+                      <td>${v.total}</td>
+                      <td><button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </ul>
+
           </div>
         )}
       </main>
