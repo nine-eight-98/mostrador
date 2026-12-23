@@ -369,3 +369,8 @@ label {
   border: 1px solid #b9c0d4;
 }
 
+.btn-chico {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+

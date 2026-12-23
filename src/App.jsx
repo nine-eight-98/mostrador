@@ -398,6 +398,17 @@ function App() {
     setClientes(clientes.map(c => c.id === id ? { ...c, telefono: numeronew.replace(/\D/g, "") } : c))
   }
 
+  function formatearFecha(fecha) {
+    return new Date(fecha).toLocaleString("es-AR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+  }
+
 
   // --- Pantalla ---
   return (
@@ -665,8 +676,8 @@ function App() {
                     </div>
                     {pagos.filter(p => p.clienteId === c.id).map(p => (
                       <p key={p.fecha}>
-                        Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
-                        <button className="btn-borrar" onClick={() => anularPago(p)}>Anular pago</button>
+                        Pagó ${p.monto} - {formatearFecha(p.fecha)} {" "}
+                        <button className="btn-peligro-suave btn-chico" onClick={() => anularPago(p)}>Anular pago</button>
                       </p>
                     ))}
                   </div>
@@ -728,7 +739,7 @@ function App() {
                 <tbody>
                   {[...ventas].reverse().map(v => (
                     <tr key={v.fecha}>
-                      <td>{new Date(v.fecha).toLocaleString("es-AR", {
+                      <td>{formatearFecha(v.fecha, {
                         day: "2-digit",
                         month: "2-digit",
                         year: "2-digit",
