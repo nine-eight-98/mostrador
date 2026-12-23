@@ -658,7 +658,11 @@ function App() {
               {clientes.map(c => (
                 <li key={c.id} className="venta fila-producto">
                   <div className="producto-info">
-                    {c.nombre}{c.telefono && ` | tel: ${c.telefono}`} | debe ${calcularDeuda(c.id)}
+                    <div className="cliente-datos">
+                      <span className="cliente-nombre">{c.nombre}</span>
+                      <span className="cliente-telefono">{c.telefono ? c.telefono : "Sin teléfono"}</span>
+                      <span className={calcularDeuda(c.id) > 0 ? "con-deuda" : "sin-deuda"}>Debe ${calcularDeuda(c.id)}</span>
+                    </div>
                     {pagos.filter(p => p.clienteId === c.id).map(p => (
                       <p key={p.fecha}>
                         Pagó ${p.monto} - {new Date(p.fecha).toLocaleString("es-AR", { hour12: false })} {" "}
@@ -666,12 +670,13 @@ function App() {
                       </p>
                     ))}
                   </div>
-                  <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
-                  <button onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
                   {c.telefono && calcularDeuda(c.id) > 0 && (
-                    <button onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
+                    <button className="btn-suave" onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
                   )}
-                  <button className="btn-borrar" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
+                  <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
+                  <button className="btn-suave" onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
+
+                  <button className="btn-peligro-suave" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
                 </li>
 
               ))}
