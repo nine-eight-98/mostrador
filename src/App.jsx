@@ -432,7 +432,7 @@ function App() {
 
       </nav>
 
-      <main className={pantalla === "caja" ? "contenido dos-columnas" : "contenido"}>
+      <main className={pantalla === "caja" || pantalla === "productos" ? "contenido dos-columnas" : "contenido"}>
 
 
         {/* ===== CAJA ===== */}
@@ -597,7 +597,7 @@ function App() {
 
 
           <div className="seccion formulario">
-            <h2>{editando ? "Editar producto" : "Cargar Producto"}</h2>
+            <h2>{editando ? "Editar producto" : "Cargar producto"}</h2>
             <p>
               <span className="etiqueta">Código:</span>
               <input type="text" value={codigoBarras} onChange={e => setCodigoBarras(e.target.value)} />
@@ -624,7 +624,7 @@ function App() {
             </p>
             <button onClick={cargarProducto}>
               {editando !== null ? "Guardar cambios" : "Cargar producto"}
-            </button>
+            </button>{" "}
             {editando !== null && (
               <button onClick={cancelarEdicion}>Cancelar</button>
             )}

@@ -55,9 +55,14 @@ body {
   gap: 24px;
 }
 
-.panel-caja {
+.panel-caja,
+.formulario {
   width: 350px;
-  flex-shrink: 0;            /* que no se achique */
+  flex-shrink: 0;            /* para que no se achique */
+}
+
+.formulario {
+  order: -1;
 }
 
 .panel-productos {
@@ -239,13 +244,14 @@ label {
 
 .formulario p {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
 .formulario input[type="text"],
 .formulario input[type="number"] {
-  width: 250px;
+  width: 240px;
 }
 
 .etiqueta {
