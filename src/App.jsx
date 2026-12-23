@@ -408,7 +408,9 @@ function App() {
       hour12: false
     });
   }
-
+  function formatearPlata(monto) {
+    return "$" + monto.toLocaleString("es-AR")
+  }
 
   // --- Pantalla ---
   return (
@@ -705,7 +707,8 @@ function App() {
             <div className="resumen-totales">
               <div className="tarjeta-total destacada">
                 <span className="tarjeta-titulo">Total del día</span>
-                <span className="tarjeta-numero">${totalDelDia}</span>
+                <span className="tarjeta-numero">{formatearPlata(totalDelDia)}</span>
+
               </div>
               <div className="tarjeta-total">
                 <span className="tarjeta-titulo">Total efectivo</span>
@@ -739,19 +742,12 @@ function App() {
                 <tbody>
                   {[...ventas].reverse().map(v => (
                     <tr key={v.fecha}>
-                      <td>{formatearFecha(v.fecha, {
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "2-digit",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        hour12: false
-                      })}</td>
+                      <td>{formatearFecha(v.fecha)}</td>
                       <td>{v.producto && v.producto.map(p => (
                         <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
                       ))}</td>
                       <td>{v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`}</td>
-                      <td>${v.total}</td>
+                      <td>{formatearPlata(v.total)}</td>
                       <td><button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
                       </td>
                     </tr>
