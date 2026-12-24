@@ -743,9 +743,7 @@ function App() {
                 {[...ventas].reverse().map(v => (
                   <tr key={v.fecha}>
                     <td>{formatearFecha(v.fecha)}</td>
-                    <td>{v.producto && v.producto.map(p => (
-                      <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
-                    ))}</td>
+                    <td>{v.producto && v.producto.map(p => `${p.nombre} x${p.cantidad}`).join(", ")}</td>
                     <td>{v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`}</td>
                     <td>{formatearPlata(v.total)}</td>
                     <td><button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
