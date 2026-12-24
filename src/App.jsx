@@ -412,6 +412,29 @@ function App() {
     return "$" + monto.toLocaleString("es-AR")
   }
 
+
+  // --- Copia de seguridad ---
+  function exportarDatos() {
+    const datos = {
+      productos: productos,
+      ventas: ventas,
+      clientes: clientes,
+      pagos: pagos
+    };
+    const texto = JSON.stringify(datos, null, 2);
+
+    const archivo = new Blob([texto], { type: "application/json" });
+    const url = URL.createObjectURL(archivo);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `mercadito-${hoy.replace(/\//g, "-")}.json`;
+    link.click();
+
+    URL.revokeObjectURL(url);
+  }
+
+
   // --- Pantalla ---
   return (
     <div className="app">
@@ -441,6 +464,9 @@ function App() {
           onClick={() => setPantalla("historial")}
         >
           Historial
+        </button>
+        <button onClick={exportarDatos}>
+          Exportar datos
         </button>
 
       </nav>
