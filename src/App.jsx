@@ -434,6 +434,29 @@ function App() {
     URL.revokeObjectURL(url);
   }
 
+  function importarDatos() {
+    const selector = document.createElement("input");
+    selector.type = "file";
+    selector.accept = ".json";
+
+    selector.onchange = async () => {
+      const archivo = selector.files[0];
+      const texto = await archivo.text();
+      const datos = JSON.parse(texto);
+      if (!confirm("Esto reemplaza todos los datos actuales. ¿Seguro que querés importar?")) return;
+
+      setProductos(datos.productos);
+      setVentas(datos.ventas);
+      setClientes(datos.clientes);
+      setPagos(datos.pagos);
+
+      setCarrito([]);
+      setClienteFiado("");
+      cancelarEdicion();
+    };
+    selector.click();
+
+  }
 
   // --- Pantalla ---
   return (
@@ -467,6 +490,9 @@ function App() {
         </button>
         <button onClick={exportarDatos}>
           Exportar datos
+        </button>
+        <button onClick={importarDatos}>
+          Importar datos
         </button>
 
       </nav>
@@ -754,7 +780,6 @@ function App() {
               </div>
             </div>
 
-
             <table className="tabla">
               <thead>
                 <tr>
@@ -778,8 +803,6 @@ function App() {
                 ))}
               </tbody>
             </table>
-
-
           </div>
         )}
       </main>
