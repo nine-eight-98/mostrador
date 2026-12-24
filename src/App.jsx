@@ -50,6 +50,8 @@ function App() {
   const [clienteFiado, setClienteFiado] = useState("")
   const [clientePagando, setClientePagando] = useState(null)
   const [montoPago, setMontoPago] = useState("")
+  const [clienteTelefono, setClienteTelefono] = useState(null)
+  const [telefonoNuevo, setTelefonoNuevo] = useState("")
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
@@ -394,13 +396,10 @@ function App() {
   }
 
   function editarTelefono(id) {
-    const cliente = clientes.find(c => c.id === id)
-    const numeronew = prompt("Ingresá el nuevo número del cliente", cliente.telefono || "")
-    if (numeronew === null) {
-      return;
-    }
-    setClientes(clientes.map(c => c.id === id ? { ...c, telefono: numeronew.replace(/\D/g, "") } : c))
+    setClientes(clientes.map(c => c.id === id ? { ...c, telefono: telefonoNuevo.replace(/\D/g, "") } : c))
+    setClienteTelefono(null)
   }
+
 
   function formatearFecha(fecha) {
     return new Date(fecha).toLocaleString("es-AR", {
@@ -772,7 +771,21 @@ function App() {
                   ) : (
                     <button onClick={() => { setClientePagando(c.id); setMontoPago("") }}>Registrar pago</button>
                   )}
-                  <button className="btn-suave" onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
+                  {clienteTelefono === c.id ? (
+                    <>
+                      <input
+                        type="tel"
+                        placeholder="Nuevo teléfono"
+                        value={telefonoNuevo}
+                        onChange={e => setTelefonoNuevo(e.target.value)}
+                        autoFocus
+                      />
+                      <button onClick={() => editarTelefono(c.id)}>Guardar</button>
+                      <button className="btn-suave" onClick={() => setClienteTelefono(null)}>Cancelar</button>
+                    </>
+                  ) : (
+                    <button className="btn-suave" onClick={() => { setClienteTelefono(c.id); setTelefonoNuevo(c.telefono || "") }}>Editar teléfono</button>
+                  )}
 
                   <button className="btn-peligro-suave" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
                 </li>
