@@ -370,7 +370,8 @@ function App() {
     const deuda = calcularDeuda(cliente.id);
     const mensaje = `Hola ${cliente.nombre}, te escribo porque debés un monto de: ${formatearPlata(deuda)}`;
 
-    const link = "https://wa.me/" + cliente.telefono + "?text=" + encodeURIComponent(mensaje);
+    const numero = cliente.telefono.startsWith("54") ? cliente.telefono : "549" + cliente.telefono;
+    const link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
     window.open(link, "_blank");
   }
 
