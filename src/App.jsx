@@ -443,7 +443,19 @@ function App() {
     selector.onchange = async () => {
       const archivo = selector.files[0];
       const texto = await archivo.text();
-      const datos = JSON.parse(texto);
+      let datos;
+      try {
+        datos = JSON.parse(texto);
+      } catch {
+        alert("El archivo está dañado o no es una copia del mercadito");
+        return;
+      }
+      if (!datos || !Array.isArray(datos.productos) || !Array.isArray(datos.ventas) || !Array.isArray(datos.clientes) || !Array.isArray(datos.pagos)) {
+        alert("Este archivo no es una copia del mercadito");
+        return;
+      }
+
+
       if (!confirm("Esto reemplaza todos los datos actuales. ¿Seguro que querés importar?")) return;
 
       setProductos(datos.productos);
