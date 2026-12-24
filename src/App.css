@@ -297,6 +297,9 @@ label {
   color: white;
   font-size: 20px;
   margin: 0 0 24px;
+  display: flex;        /* pone el logo y el nombre lado a lado */
+  align-items: center;    /* los centra a la misma altura */
+  gap: 8px;               /* espacio entre los dos */
 }
 
 .tarjeta-total {

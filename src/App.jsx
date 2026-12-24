@@ -476,7 +476,10 @@ function App() {
     <div className="app">
 
       <nav className="menu">
-        <h1 className="titulo">Punto de venta</h1>
+        <h1 className="titulo">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          Mostrador
+        </h1>
         <button
           className={pantalla === "caja" ? "activo" : ""}
           onClick={() => setPantalla("caja")}
