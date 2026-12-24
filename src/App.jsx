@@ -48,6 +48,8 @@ function App() {
   const [nombreCliente, setNombreCliente] = useState("")
   const [telefonoCliente, setTelefonoCliente] = useState("")
   const [clienteFiado, setClienteFiado] = useState("")
+  const [clientePagando, setClientePagando] = useState(null)
+  const [montoPago, setMontoPago] = useState("")
 
   // Formulario para cargar productos nuevos
   const [nombre, setNombre] = useState("");
@@ -341,10 +343,9 @@ function App() {
   }
 
   function registrarPago(id) {
-    const texto = prompt("¿Cuánto paga?");
-    if (texto === null) return;
 
-    const monto = Number(texto.replace(/\./g, "").replace(",", "."));
+
+    const monto = Number(montoPago.replace(/\./g, "").replace(",", "."));
 
     if (isNaN(monto) || monto <= 0) {
       alert("Ingresá un monto válido");
@@ -364,6 +365,8 @@ function App() {
         fecha: new Date().toISOString()
       }
     ]);
+    setClientePagando(null);
+
   }
 
   function recordarDeuda(cliente) {
@@ -754,7 +757,21 @@ function App() {
                   {c.telefono && calcularDeuda(c.id) > 0 && (
                     <button className="btn-suave" onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
                   )}
-                  <button onClick={() => registrarPago(c.id)}>Registrar pago</button>
+                  {clientePagando === c.id ? (
+                    <>
+                      <input
+                        type="text"
+                        placeholder="¿Cuánto paga?"
+                        value={montoPago}
+                        onChange={e => setMontoPago(e.target.value)}
+                        autoFocus
+                      />
+                      <button onClick={() => registrarPago(c.id)}>Confirmar</button>
+                      <button className="btn-suave" onClick={() => setClientePagando(null)}>Cancelar</button>
+                    </>
+                  ) : (
+                    <button onClick={() => { setClientePagando(c.id); setMontoPago("") }}>Registrar pago</button>
+                  )}
                   <button className="btn-suave" onClick={() => editarTelefono(c.id)}>Editar teléfono</button>
 
                   <button className="btn-peligro-suave" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
