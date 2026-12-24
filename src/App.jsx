@@ -352,7 +352,7 @@ function App() {
     }
 
     if (monto > calcularDeuda(id)) {
-      alert("El monto es mayor a la deuda, debe pagar: $" + calcularDeuda(id));
+      alert("El monto es mayor a la deuda, debe pagar: " + formatearPlata(calcularDeuda(id)));
       return;
     }
 
@@ -368,7 +368,7 @@ function App() {
 
   function recordarDeuda(cliente) {
     const deuda = calcularDeuda(cliente.id);
-    const mensaje = `Hola ${cliente.nombre}, te escribo porque debés un monto de: $${deuda}`;
+    const mensaje = `Hola ${cliente.nombre}, te escribo porque debés un monto de: ${formatearPlata(deuda)}`;
 
     const link = "https://wa.me/" + cliente.telefono + "?text=" + encodeURIComponent(mensaje);
     window.open(link, "_blank");
@@ -382,7 +382,7 @@ function App() {
 
   function borrarCliente(id) {
     if (calcularDeuda(id) > 0) {
-      alert("No es posible borrar, debe pagar: $" + calcularDeuda(id));
+      alert("No es posible borrar, debe pagar: " + formatearPlata(calcularDeuda(id)));
       return;
     }
     if (!confirm("¿Seguro que querés borrar este cliente?")) return;
@@ -473,7 +473,7 @@ function App() {
               {carrito.map(p => (
                 <li key={p.codigo} className="fila-producto">
                   <span className="producto-info">
-                    {p.nombre} x{p.cantidad} = ${p.precio * p.cantidad}{" "}
+                    {p.nombre} x{p.cantidad} = {formatearPlata(p.precio * p.cantidad)}{" "}
                   </span>
                   <button onClick={() => restarUno(p.codigo)}>−</button>{" "}
                   <button className="btn-borrar" onClick={() => quitarDelCarrito(p.codigo)}>Quitar</button>
@@ -483,7 +483,7 @@ function App() {
 
             <h2 className="total">
               <span>Total</span>
-              <span className="total-numero">${total}</span>
+              <span className="total-numero">{formatearPlata(total)}</span>
             </h2>
             <div className="medios-pago">
               <button
@@ -518,7 +518,7 @@ function App() {
                   vuelto >= 0
                     ? <h2 className="vuelto">
                       <span>Tu vuelto es: </span>
-                      <span> ${vuelto}</span>
+                      <span> {formatearPlata(vuelto)}</span>
                     </h2>
                     : <p className="falta-dinero">Falta dinero</p>
                 )}
@@ -577,7 +577,7 @@ function App() {
                       <tr key={p.codigo} className={p.esServicio ? "fila-servicio" : ""}>
                         {pantalla === "productos" && <td className="codigo">{p.codigo}</td>}
                         <td>{p.nombre}</td>
-                        <td>${p.precio}</td>
+                        <td>{formatearPlata(p.precio)}</td>
                         <td>
                           <span className={!p.esServicio && p.stock <= 3 ? "stock-bajo" : ""}>
                             {p.esServicio ? "Servicio" : p.stock}
@@ -674,11 +674,11 @@ function App() {
                     <div className="cliente-datos">
                       <span className="cliente-nombre">{c.nombre}</span>
                       <span className="cliente-telefono">{c.telefono ? c.telefono : "Sin teléfono"}</span>
-                      <span className={calcularDeuda(c.id) > 0 ? "con-deuda" : "sin-deuda"}>Debe ${calcularDeuda(c.id)}</span>
+                      <span className={calcularDeuda(c.id) > 0 ? "con-deuda" : "sin-deuda"}>Debe {formatearPlata(calcularDeuda(c.id))}</span>
                     </div>
                     {pagos.filter(p => p.clienteId === c.id).map(p => (
                       <p key={p.fecha}>
-                        Pagó ${p.monto} - {formatearFecha(p.fecha)} {" "}
+                        Pagó {formatearPlata(p.monto)} - {formatearFecha(p.fecha)} {" "}
                         <button className="btn-peligro-suave btn-chico" onClick={() => anularPago(p)}>Anular pago</button>
                       </p>
                     ))}
@@ -712,49 +712,49 @@ function App() {
               </div>
               <div className="tarjeta-total">
                 <span className="tarjeta-titulo">Total efectivo</span>
-                <span className="tarjeta-numero">${totalEfectivo}</span>
+                <span className="tarjeta-numero">{formatearPlata(totalEfectivo)}</span>
               </div>
               <div className="tarjeta-total">
                 <span className="tarjeta-titulo">Total transferencia</span>
-                <span className="tarjeta-numero">${totalTransferencia}</span>
+                <span className="tarjeta-numero">{formatearPlata(totalTransferencia)}</span>
               </div>
               <div className="tarjeta-total">
                 <span className="tarjeta-titulo">Total fiado</span>
-                <span className="tarjeta-numero">${totalFiado}</span>
+                <span className="tarjeta-numero">{formatearPlata(totalFiado)}</span>
               </div>
               <div className="tarjeta-total">
                 <span className="tarjeta-titulo">Cobro de fiado</span>
-                <span className="tarjeta-numero">${cobrosFiadoHoy}</span>
+                <span className="tarjeta-numero">{formatearPlata(cobrosFiadoHoy)}</span>
               </div>
             </div>
 
-            <ul>
-              <table className="tabla">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Productos</th>
-                    <th>Medio de pago</th>
-                    <th>Total</th>
-                    <th></th>
+
+            <table className="tabla">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Productos</th>
+                  <th>Medio de pago</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...ventas].reverse().map(v => (
+                  <tr key={v.fecha}>
+                    <td>{formatearFecha(v.fecha)}</td>
+                    <td>{v.producto && v.producto.map(p => (
+                      <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
+                    ))}</td>
+                    <td>{v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`}</td>
+                    <td>{formatearPlata(v.total)}</td>
+                    <td><button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {[...ventas].reverse().map(v => (
-                    <tr key={v.fecha}>
-                      <td>{formatearFecha(v.fecha)}</td>
-                      <td>{v.producto && v.producto.map(p => (
-                        <span key={p.codigo}>{p.nombre} x{p.cantidad} </span>
-                      ))}</td>
-                      <td>{v.medioPago}{v.clienteId && ` (${buscarNombreCliente(v.clienteId)})`}</td>
-                      <td>{formatearPlata(v.total)}</td>
-                      <td><button className="btn-borrar" onClick={() => anularVenta(v)}>Anular</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </ul>
+                ))}
+              </tbody>
+            </table>
+
 
           </div>
         )}
