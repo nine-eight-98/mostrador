@@ -338,14 +338,13 @@ label {
 }
 
 .cliente-nombre {
-  width: 160px;
   font-size: 18px;
   font-weight: bold;
 }
 
 .cliente-telefono {
-  width: 130px;
   color: #666;
+  font-size: 14px;
 }
 
 .con-deuda {
@@ -356,6 +355,11 @@ label {
 
 .sin-deuda {
   color: #666;
+}
+
+.con-deuda,
+.sin-deuda {
+  margin-left: auto;   /* empuja la deuda hasta la derecha */
 }
 
 .btn-suave,
@@ -377,3 +381,10 @@ label {
   font-size: 12px;
 }
 
+
+.cliente-acciones {
+  display: flex;       /* uno al lado del otro */
+  flex-wrap: wrap;     /* si no entran, bajan de renglón */
+  gap: 8px;           /* espacio entre botones */
+  margin: 10px 0;
+}
