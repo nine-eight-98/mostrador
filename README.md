@@ -1,20 +1,40 @@
-# 🛒 Punto de venta – Mercadito
+# 🏪 Mostrador – Sistema para mini comercios
 
 Sistema de punto de venta para organizar productos, registrar ventas y calcular el total y el vuelto. Lo hice pensando en los mini comercios de mi zona, que no cuentan con ningún sistema de stock.
 
 ## Funcionalidades
 
-- Cargar productos con nombre, precio y stock
-- Agregar y quitar productos del carrito
+### Caja
+- Buscar productos por nombre o escanear su código
 - Cálculo automático del total y del vuelto
-- Stock actualizado en tiempo real
-- Los productos quedan guardados aunque se cierre la página
+- Cobro en efectivo, transferencia o fiado
+
+### Productos
+- Cargar productos con código, nombre, precio y stock
+- Cargar servicios, que no llevan stock (por ejemplo, fotocopias)
+- Editar y borrar productos
+- Aviso visual cuando quedan 3 unidades o menos
+
+### Clientes
+- Ver de un vistazo cuánto debe cada cliente
+- Registrar y anular pagos
+- Enviar un recordatorio de deuda por WhatsApp
+
+### Historial
+- Total del día, separado en efectivo y transferencia
+- Total fiado y cobros de fiado del día
+- Detalle de cada venta: fecha, productos, medio de pago y total
+- Anular ventas y devolver el stock
+
+### Copia de seguridad
+- Exportar todos los datos a un archivo para pasarlos a otra computadora
+- Importarlos con validación, para no cargar un archivo equivocado
 
 ## Tecnologías
 
 - React
 - Vite
-- localStorage (para guardar los productos en el navegador)
+- localStorage (para guardar productos, ventas, clientes y pagos en el navegador)
 
 ## Cómo ejecutarlo
 
@@ -25,8 +45,5 @@ npm run dev
 
 ## Próximas mejoras
 
-- Mensajes de error al cargar datos incorrectos
-- Editar productos
-- Búsqueda por código (y a futuro, lector de código de barras)
-- Historial de ventas
+- Probar el sistema con un lector de código de barras real
 - Versión de escritorio instalable
