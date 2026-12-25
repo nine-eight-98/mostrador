@@ -49,6 +49,7 @@ function App() {
   const [telefonoCliente, setTelefonoCliente] = useState("")
   const [clienteFiado, setClienteFiado] = useState("")
   const [clientePagando, setClientePagando] = useState(null)
+  const [clienteAbierto, setClienteAbierto] = useState(null)
   const [montoPago, setMontoPago] = useState("")
   const [clienteTelefono, setClienteTelefono] = useState(null)
   const [telefonoNuevo, setTelefonoNuevo] = useState("")
@@ -745,50 +746,61 @@ function App() {
                       <span className="cliente-nombre">{c.nombre}</span>
                       <span className="cliente-telefono">{c.telefono ? c.telefono : "Sin teléfono"}</span>
                       <span className={calcularDeuda(c.id) > 0 ? "con-deuda" : "sin-deuda"}>Debe {formatearPlata(calcularDeuda(c.id))}</span>
-                    </div>
-                    <div className="cliente-acciones">
-                      {c.telefono && calcularDeuda(c.id) > 0 && (
-                        <button className="btn-suave" onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
-                      )}
-                      {clientePagando === c.id ? (
-                        <>
-                          <input
-                            type="text"
-                            placeholder="¿Cuánto paga?"
-                            value={montoPago}
-                            onChange={e => setMontoPago(e.target.value)}
-                            autoFocus
-                          />
-                          <button onClick={() => registrarPago(c.id)}>Confirmar</button>
-                          <button className="btn-suave" onClick={() => setClientePagando(null)}>Cancelar</button>
-                        </>
-                      ) : (
-                        <button onClick={() => { setClientePagando(c.id); setMontoPago("") }}>Registrar pago</button>
-                      )}
-                      {clienteTelefono === c.id ? (
-                        <>
-                          <input
-                            type="tel"
-                            placeholder="Nuevo teléfono"
-                            value={telefonoNuevo}
-                            onChange={e => setTelefonoNuevo(e.target.value)}
-                            autoFocus
-                          />
-                          <button onClick={() => editarTelefono(c.id)}>Guardar</button>
-                          <button className="btn-suave" onClick={() => setClienteTelefono(null)}>Cancelar</button>
-                        </>
-                      ) : (
-                        <button className="btn-suave" onClick={() => { setClienteTelefono(c.id); setTelefonoNuevo(c.telefono || "") }}>Editar teléfono</button>
-                      )}
+                      <button
+                        className="btn-suave"
+                        onClick={() => setClienteAbierto(clienteAbierto === c.id ? null : c.id)}
+                      >
+                        {clienteAbierto === c.id ? "Cerrar" : "Ver"}
+                      </button>
 
-                      <button className="btn-peligro-suave" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
                     </div>
-                    {pagos.filter(p => p.clienteId === c.id).map(p => (
-                      <p key={p.fecha}>
-                        Pagó {formatearPlata(p.monto)} - {formatearFecha(p.fecha)} {" "}
-                        <button className="btn-peligro-suave btn-chico" onClick={() => anularPago(p)}>Anular pago</button>
-                      </p>
-                    ))}
+                    {clienteAbierto === c.id && (
+                      <>
+                        <div className="cliente-acciones">
+                          {c.telefono && calcularDeuda(c.id) > 0 && (
+                            <button className="btn-suave" onClick={() => recordarDeuda(c)}>Recordar por WhatsApp</button>
+                          )}
+                          {clientePagando === c.id ? (
+                            <>
+                              <input
+                                type="text"
+                                placeholder="¿Cuánto paga?"
+                                value={montoPago}
+                                onChange={e => setMontoPago(e.target.value)}
+                                autoFocus
+                              />
+                              <button onClick={() => registrarPago(c.id)}>Confirmar</button>
+                              <button className="btn-suave" onClick={() => setClientePagando(null)}>Cancelar</button>
+                            </>
+                          ) : (
+                            <button onClick={() => { setClientePagando(c.id); setMontoPago("") }}>Registrar pago</button>
+                          )}
+                          {clienteTelefono === c.id ? (
+                            <>
+                              <input
+                                type="tel"
+                                placeholder="Nuevo teléfono"
+                                value={telefonoNuevo}
+                                onChange={e => setTelefonoNuevo(e.target.value)}
+                                autoFocus
+                              />
+                              <button onClick={() => editarTelefono(c.id)}>Guardar</button>
+                              <button className="btn-suave" onClick={() => setClienteTelefono(null)}>Cancelar</button>
+                            </>
+                          ) : (
+                            <button className="btn-suave" onClick={() => { setClienteTelefono(c.id); setTelefonoNuevo(c.telefono || "") }}>Editar teléfono</button>
+                          )}
+
+                          <button className="btn-peligro-suave" onClick={() => borrarCliente(c.id)}>Borrar cliente</button>
+                        </div>
+                        {pagos.filter(p => p.clienteId === c.id).map(p => (
+                          <p key={p.fecha}>
+                            Pagó {formatearPlata(p.monto)} - {formatearFecha(p.fecha)} {" "}
+                            <button className="btn-peligro-suave btn-chico" onClick={() => anularPago(p)}>Anular pago</button>
+                          </p>
+                        ))}
+                      </>
+                    )}
                   </div>
 
                 </li>
