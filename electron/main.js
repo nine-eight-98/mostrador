@@ -20,8 +20,13 @@ function crearVentana() {
 
 
 
-app.whenReady().then(crearVentana);
+const esLaUnica = app.requestSingleInstanceLock();
 
+if (esLaUnica) {
+    app.whenReady().then(crearVentana);
+} else {
+    app.quit();
+}
 app.on("window-all-closed", () => {
     app.quit();
 });
