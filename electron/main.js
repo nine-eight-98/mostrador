@@ -31,3 +31,13 @@ app.on("window-all-closed", () => {
     app.quit();
 });
 
+app.on("second-instance", () => {
+    const ventana = BrowserWindow.getAllWindows()[0];
+
+    if (ventana) {
+        if (ventana.isMinimized()) {
+            ventana.restore();
+        }
+        ventana.focus();
+    }
+});
