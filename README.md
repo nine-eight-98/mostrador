@@ -42,10 +42,7 @@ Sistema de punto de venta para organizar productos, registrar ventas y calcular 
 ## Cómo instalarlo
 
 Para Windows de 64 bits. Funciona sin internet, salvo el recordatorio por WhatsApp.
-
-1. Descargar el instalador (`.exe`) desde [Releases](https://github.com/nine-eight-98/mostrador/releases).
-2. Abrir el archivo descargado. Si Windows muestra un aviso azul, tocar **Más información** y después **Ejecutar de todas formas**. Aparece porque el programa todavía no tiene firma digital.
-3. Usar Mostrador desde el ícono que queda en el escritorio.
+El instalador no está publicado: lo instalo personalmente en cada comercio, cargo los productos y enseño a usarlo.
 
 ## Cómo ejecutarlo en desarrollo
 
