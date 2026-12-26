@@ -5,7 +5,7 @@ function crearVentana() {
     width: 1280,     
     height: 720,     
   });
-
+  ventana.removeMenu();
   ventana.loadFile("dist/index.html");  
 }
 
