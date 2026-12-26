@@ -480,7 +480,7 @@ function App() {
 
       <nav className="menu">
         <h1 className="titulo">
-          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <img src="./favicon.svg" alt="" width="36" height="36" />
           Mostrador
         </h1>
         <button

@@ -6,7 +6,7 @@ function crearVentana() {
     height: 720,     
   });
 
-  ventana.loadURL("http://localhost:5173/");  
+  ventana.loadFile("dist/index.html");  
 }
 
 app.whenReady().then(crearVentana);
