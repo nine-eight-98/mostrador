@@ -17,17 +17,14 @@ const productosDemo = [
 function leerMonto(texto) {
   const limpio = texto.trim();
 
-  // Caso 1: tiene coma
   if (limpio.includes(",")) {
     return Number(limpio.replace(/\./g, "").replace(",", "."));
   }
 
-  // Caso 2: puntos de miles
   if (/^\d{1,3}(\.\d{3})+$/.test(limpio)) {
     return Number(limpio.replace(/\./g, ""));
   }
 
-  // Caso 3: número común o con punto decimal
   return Number(limpio);
 }
 
@@ -114,7 +111,10 @@ function App() {
       setError("Completá todos los campos");
       return;
     }
-    if (Number(precio) <= 0 || Number(stock) < 0) {
+
+    const precioLeido = leerMonto(precio)
+
+    if (isNaN(precioLeido) || precioLeido <= 0 || Number(stock) < 0) {
       setError("El precio debe ser mayor a 0 y el stock no puede ser negativo");
       return;
 
@@ -130,9 +130,9 @@ function App() {
 
     if (editando !== null) {
       setProductos(productos.map(p =>
-        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), stock: Number(stock), codigo: codigoBarras.trim(), esServicio: esServicio } : p
+        p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: precioLeido, stock: Number(stock), codigo: codigoBarras.trim(), esServicio: esServicio } : p
       ));
-      setCarrito(carrito.map(p => p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: Number(precio), codigo: codigoBarras.trim(), cantidad: esServicio ? p.cantidad : Math.min(Number(stock), p.cantidad) } : p
+      setCarrito(carrito.map(p => p.codigo === editando ? { ...p, nombre: nombre.trim(), precio: precioLeido, codigo: codigoBarras.trim(), cantidad: esServicio ? p.cantidad : Math.min(Number(stock), p.cantidad) } : p
 
       ).filter(p => p.cantidad > 0));
 
@@ -143,7 +143,7 @@ function App() {
 
           codigo: codigoBarras.trim(),
           nombre: nombre.trim(),
-          precio: Number(precio),
+          precio: precioLeido,
           stock: Number(stock),
           esServicio: esServicio
 
@@ -188,7 +188,8 @@ function App() {
   function empezarEdicion(producto) {
     setEditando(producto.codigo);
     setNombre(producto.nombre);
-    setPrecio(producto.precio);
+    setPrecio(String(producto.precio).replace(".", ","));
+    setStock(producto.stock);
     setStock(producto.stock);
     setCodigoBarras(producto.codigo)
     setEsServicio(producto.esServicio === true);
@@ -721,7 +722,7 @@ function App() {
             </p>
             <p>
               <span className="etiqueta">Precio:</span>
-              <input type="number" value={precio} onChange={e => setPrecio(e.target.value)} />
+              <input type="text" value={precio} onChange={e => setPrecio(e.target.value)} />
             </p>
             <p>
               <span className="etiqueta">Stock:</span>
