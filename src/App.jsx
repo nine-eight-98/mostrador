@@ -520,6 +520,11 @@ function App() {
         <button onClick={importarDatos}>
           Importar datos
         </button>
+        {esDemo && (
+          <p className="aviso-demo">
+            Esto es una versión de prueba. Lo que cargues queda solo en tu navegador.
+          </p>
+        )}
 
       </nav>
 
