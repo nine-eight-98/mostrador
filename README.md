@@ -2,6 +2,8 @@
 
 Sistema de punto de venta para organizar productos, registrar ventas y calcular el total y el vuelto. Lo hice pensando en los mini comercios de mi zona, que no cuentan con ningún sistema de stock.
 
+**[Probar Mostrador online](https://nine-eight-98.github.io/mostrador/)**
+
 ![Pantalla de Caja de Mostrador](capturas/caja.png)
 
 ## Funcionalidades
