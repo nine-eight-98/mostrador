@@ -14,6 +14,23 @@ const productosDemo = [
   { codigo: "008", nombre: "Fotocopia color", precio: 400, stock: 0, esServicio: true },
 ];
 
+function leerMonto(texto) {
+  const limpio = texto.trim();
+
+  // Caso 1: tiene coma
+  if (limpio.includes(",")) {
+    return Number(limpio.replace(/\./g, "").replace(",", "."));
+  }
+
+  // Caso 2: puntos de miles
+  if (/^\d{1,3}(\.\d{3})+$/.test(limpio)) {
+    return Number(limpio.replace(/\./g, ""));
+  }
+
+  // Caso 3: número común o con punto decimal
+  return Number(limpio);
+}
+
 function App() {
   // --- Estados ---
   const [productos, setProductos] = useState(() => {
@@ -355,7 +372,7 @@ function App() {
   function registrarPago(id) {
 
 
-    const monto = Number(montoPago.replace(/\./g, "").replace(",", "."));
+    const monto = leerMonto(montoPago);
 
     if (isNaN(monto) || monto <= 0) {
       alert("Ingresá un monto válido");
