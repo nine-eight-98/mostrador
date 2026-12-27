@@ -1,10 +1,17 @@
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
 
-const productosIniciales = [
-  { codigo: "001", nombre: "Gaseosa", precio: 1500, stock: 10 },
-  { codigo: "002", nombre: "Galletitas", precio: 900, stock: 10 },
-  { codigo: "003", nombre: "Birome", precio: 500, stock: 10 },
+const esDemo = import.meta.env.MODE === "demo";
+
+const productosDemo = [
+  { codigo: "001", nombre: "Lapicera Bic", precio: 1000, stock: 50 },
+  { codigo: "002", nombre: "Cuaderno", precio: 2500, stock: 12 },
+  { codigo: "003", nombre: "Plasticola", precio: 1000, stock: 15 },
+  { codigo: "004", nombre: "Goma eva", precio: 1200, stock: 20 },
+  { codigo: "005", nombre: "Afiche", precio: 1500, stock: 3 },
+  { codigo: "006", nombre: "Silicona en barra", precio: 500, stock: 30 },
+  { codigo: "007", nombre: "Fotocopia Blanco y negro", precio: 300, stock: 0, esServicio: true },
+  { codigo: "008", nombre: "Fotocopia color", precio: 400, stock: 0, esServicio: true },
 ];
 
 function App() {
@@ -12,7 +19,7 @@ function App() {
   const [productos, setProductos] = useState(() => {
     const guardados = localStorage.getItem("productos");
     if (guardados === null) {
-      return productosIniciales;
+      return esDemo ? productosDemo : [];
     }
     return JSON.parse(guardados);
   });
