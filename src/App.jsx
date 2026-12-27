@@ -190,7 +190,6 @@ function App() {
     setNombre(producto.nombre);
     setPrecio(String(producto.precio).replace(".", ","));
     setStock(producto.stock);
-    setStock(producto.stock);
     setCodigoBarras(producto.codigo)
     setEsServicio(producto.esServicio === true);
     setPantalla("productos")
@@ -258,7 +257,7 @@ function App() {
 
   // --- Cobro ---
   const total = carrito.reduce((acum, p) => acum + p.precio * p.cantidad, 0);
-  const vuelto = Number(pagaCon) - total;
+  const vuelto = leerMonto(pagaCon) - total;
   const hoy = new Date().toLocaleDateString("es-AR");
   const ventasDeHoy = ventas.filter(v => new Date(v.fecha).toLocaleDateString("es-AR") === hoy);
   const totalEfectivo = ventasDeHoy.filter(v => v.medioPago === "efectivo").reduce((acumular, v) => acumular + v.total, 0);
@@ -278,7 +277,7 @@ function App() {
       setErrorCobro("Ingresa un monto")
       return;
     }
-    if (medioPago === "efectivo" && vuelto < 0) {
+    if (medioPago === "efectivo" && (isNaN(vuelto) || vuelto < 0)) {
       setErrorCobro("Plata insuficiente")
       return;
     }
@@ -613,7 +612,7 @@ function App() {
               <>
                 <p>
                   Paga con: ${" "}
-                  <input type="number" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
+                  <input type="text" value={pagaCon} onChange={e => setPagaCon(e.target.value)} />
                 </p>
                 {pagaCon !== "" && (
                   vuelto >= 0
