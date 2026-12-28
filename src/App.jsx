@@ -28,6 +28,14 @@ function leerMonto(texto) {
   return Number(limpio);
 }
 
+function productoValido(p) {
+  return p !== null
+    && typeof p.codigo === "string"
+    && typeof p.nombre === "string"
+    && typeof p.precio === "number"
+    && typeof p.stock === "number";
+}
+
 function App() {
   // --- Estados ---
   const [productos, setProductos] = useState(() => {
@@ -477,11 +485,16 @@ function App() {
         alert("El archivo está dañado o no es una copia del mercadito");
         return;
       }
+
       if (!datos || !Array.isArray(datos.productos) || !Array.isArray(datos.ventas) || !Array.isArray(datos.clientes) || !Array.isArray(datos.pagos)) {
         alert("Este archivo no es una copia del mercadito");
         return;
       }
 
+      if (!datos.productos.every(productoValido)) {
+        alert("El archivo tiene productos incompletos. No se cambió nada.");
+        return;
+      }
 
       if (!confirm("Esto reemplaza todos los datos actuales. ¿Seguro que querés importar?")) return;
 
