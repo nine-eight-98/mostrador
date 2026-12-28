@@ -134,6 +134,14 @@ function App() {
     localStorage.setItem("pagos", JSON.stringify(pagos));
   }, [pagos])
 
+  useEffect(() => {
+    if (!window.mostrador) return;
+    if (productos.length === 0 && ventas.length === 0 && clientes.length === 0) return;
+
+    const datos = { productos, ventas, clientes, pagos  };
+    window.mostrador.guardarCopia(JSON.stringify(datos, null, 2));
+  }, [productos, ventas, clientes, pagos])
+
   // --- Productos ---
   function cargarProducto() {
     if (nombre.trim() === "" || precio === "" || !esServicio && stock === "" || codigoBarras.trim() === "") {
