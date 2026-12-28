@@ -1,4 +1,8 @@
-import { app, BrowserWindow, shell } from "electron";
+import { app, BrowserWindow, shell, ipcMain } from "electron";
+ipcMain.on("guardar-copia", (evento, texto) => {
+    guardarCopia(texto)
+});
+
 import fs from "node:fs";
 import path from "node:path";
 
@@ -15,10 +19,12 @@ function crearVentana() {
     const ventana = new BrowserWindow({
         width: 1280,
         height: 720,
+        webPreferences: {
+            preload: path.join(import.meta.dirname, "preload.cjs"),
+        },
     });
     ventana.removeMenu();
     ventana.loadFile("dist/index.html");
-
     ventana.webContents.setWindowOpenHandler(({ url }) => {
         if (url.startsWith("https://wa.me/")) {
             shell.openExternal(url);
