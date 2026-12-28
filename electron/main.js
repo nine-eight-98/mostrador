@@ -1,4 +1,15 @@
 import { app, BrowserWindow, shell } from "electron";
+import fs from "node:fs";
+import path from "node:path";
+
+function guardarCopia(texto) {
+    const carpeta = path.join(app.getPath("documents"), "Mostrador");
+    fs.mkdirSync(carpeta, { recursive: true });
+
+    const hoy = new Date().toLocaleDateString("es-AR").replace(/\//g, "-");
+    const archivo = path.join(carpeta, `copia-${hoy}.json`);
+    fs.writeFileSync(archivo, texto);
+}
 
 function crearVentana() {
     const ventana = new BrowserWindow({
@@ -10,13 +21,13 @@ function crearVentana() {
 
     ventana.webContents.setWindowOpenHandler(({ url }) => {
         if (url.startsWith("https://wa.me/")) {
-            shell.openExternal(url);      
+            shell.openExternal(url);
         }
-        return { action: "deny" };     
+        return { action: "deny" };
     });
 }
 
-  
+
 
 
 
