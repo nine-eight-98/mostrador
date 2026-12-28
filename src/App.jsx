@@ -36,6 +36,12 @@ function productoValido(p) {
     && typeof p.stock === "number";
 }
 
+function clienteValido(c) {
+  return c !== null
+    && typeof c.id === "string"
+    && typeof c.nombre === "string"
+}
+
 function App() {
   // --- Estados ---
   const [productos, setProductos] = useState(() => {
@@ -491,8 +497,14 @@ function App() {
         return;
       }
 
+
       if (!datos.productos.every(productoValido)) {
         alert("El archivo tiene productos incompletos. No se cambió nada.");
+        return;
+      }
+
+      if (!datos.clientes.every(clienteValido)) {
+        alert("El archivo tiene clientes incompletos. No se cambió nada.");
         return;
       }
 
