@@ -42,6 +42,21 @@ function clienteValido(c) {
     && typeof c.nombre === "string"
 }
 
+function ventaValida(v) {
+  return v !== null
+    && typeof v.fecha === "string"
+    && typeof v.total === "number"
+    && (v.producto === undefined || Array.isArray(v.producto));
+}
+
+function pagoValido(p) {
+  return p !== null
+    && typeof p.clienteId === "string"
+    && typeof p.monto === "number"
+    && typeof p.fecha === "string";
+}
+
+
 function App() {
   // --- Estados ---
   const [productos, setProductos] = useState(() => {
@@ -505,6 +520,16 @@ function App() {
 
       if (!datos.clientes.every(clienteValido)) {
         alert("El archivo tiene clientes incompletos. No se cambió nada.");
+        return;
+      }
+
+      if (!datos.ventas.every(ventaValida)) {
+        alert("El archivo tiene ventas incompletas. No se cambió nada.");
+        return;
+      }
+
+      if (!datos.pagos.every(pagoValido)) {
+        alert("El archivo tiene pagos incompletos. No se cambió nada.");
         return;
       }
 
