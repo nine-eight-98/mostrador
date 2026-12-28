@@ -56,39 +56,30 @@ function pagoValido(p) {
     && typeof p.fecha === "string";
 }
 
+function leerGuardado(clave, porDefecto) {
+  const guardado = localStorage.getItem(clave);
+  if (guardado === null) return porDefecto;
+
+  try {
+    return JSON.parse(guardado);
+  } catch {
+    localStorage.setItem(clave + "-danado", guardado);
+    return porDefecto;
+  }
+}
+
+
+function hayDanados() {
+  const claves = ["productos", "ventas", "clientes", "pagos"];
+  return claves.some(clave => localStorage.getItem(clave + "-danado") !== null);
+}
 
 function App() {
   // --- Estados ---
-  const [productos, setProductos] = useState(() => {
-    const guardados = localStorage.getItem("productos");
-    if (guardados === null) {
-      return esDemo ? productosDemo : [];
-    }
-    return JSON.parse(guardados);
-  });
-  const [ventas, setVentas] = useState(() => {
-    const guardadas = localStorage.getItem("ventas")
-    if (guardadas === null) {
-      return [];
-    }
-    return JSON.parse(guardadas)
-  })
-
-  const [clientes, setClientes] = useState(() => {
-    const guardados = localStorage.getItem("clientes");
-    if (guardados === null) {
-      return [];
-    }
-    return JSON.parse(guardados)
-  })
-
-  const [pagos, setPagos] = useState(() => {
-    const guardados = localStorage.getItem("pagos");
-    if (guardados === null) {
-      return [];
-    }
-    return JSON.parse(guardados)
-  })
+  const [productos, setProductos] = useState(() => leerGuardado("productos", esDemo ? productosDemo : []));
+  const [ventas, setVentas] = useState(() => leerGuardado("ventas", []));
+  const [clientes, setClientes] = useState(() => leerGuardado("clientes", []));
+  const [pagos, setPagos] = useState(() => leerGuardado("pagos", []));
 
   const [carrito, setCarrito] = useState([]);
   const [pagaCon, setPagaCon] = useState("");
@@ -136,9 +127,10 @@ function App() {
 
   useEffect(() => {
     if (!window.mostrador) return;
+    if (hayDanados()) return;
     if (productos.length === 0 && ventas.length === 0 && clientes.length === 0) return;
 
-    const datos = { productos, ventas, clientes, pagos  };
+    const datos = { productos, ventas, clientes, pagos };
     window.mostrador.guardarCopia(JSON.stringify(datos, null, 2));
   }, [productos, ventas, clientes, pagos])
 
@@ -543,6 +535,10 @@ function App() {
 
       if (!confirm("Esto reemplaza todos los datos actuales. ¿Seguro que querés importar?")) return;
 
+      ["productos", "ventas", "clientes", "pagos"].forEach(clave => {
+        localStorage.removeItem(clave + "-danado");
+      });
+
       setProductos(datos.productos);
       setVentas(datos.ventas);
       setClientes(datos.clientes);
@@ -595,6 +591,11 @@ function App() {
         <button onClick={importarDatos}>
           Importar datos
         </button>
+        {hayDanados() && (
+          <p className="aviso-demo">
+            Se dañaron datos guardados. Importá la última copia, que está en Documentos, carpeta Mostrador.
+          </p>
+        )}
         {esDemo && (
           <p className="aviso-demo">
             Esto es una versión de prueba. Lo que cargues queda solo en tu navegador.
