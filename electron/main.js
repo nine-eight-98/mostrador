@@ -1,6 +1,20 @@
-import { app, BrowserWindow, shell, ipcMain } from "electron";
+import { app, BrowserWindow, shell, ipcMain, dialog } from "electron";
+
+let yaAviso = false;
+
 ipcMain.on("guardar-copia", (evento, texto) => {
-    guardarCopia(texto)
+    try {
+        guardarCopia(texto);
+    } catch (error) {
+        console.error(error);
+        if (!yaAviso) {
+            yaAviso = true;
+            dialog.showErrorBox(
+                "No se pudo guardar la copia",
+                "Podés seguir vendiendo, las ventas quedan guardadas en Mostrador. Avisale a Gustavo para que lo revise."
+            );
+        }
+    }
 });
 
 import fs from "node:fs";
